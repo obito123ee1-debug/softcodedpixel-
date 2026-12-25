@@ -1,1 +1,156 @@
-<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Softcoded Pixel</title><style>body{margin:0;font-family:system-ui;background:#0b0b12;color:#fff;display:grid;place-items:center;min-height:100vh;text-align:center}h1{font-size:42px}p{opacity:.8}a{color:#7dd3fc}</style></head><body><div><h1>Softcoded Pixel</h1><p>Emran | Web Developer</p><p>I build websites for small businesses.</p><p><a href=https://instagram.com/softcodedpixel>DM @softcodedpixel</a></p></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emran — Web Developer | Softcoded Pixel</title>
+<meta name="description" content="Emran builds websites for small businesses. Real photos, real prices, one-tap ordering. DM @softcodedpixel on Instagram.">
+<style>
+:root{--bg:#0a0a10;--ink:#f4f1ea;--muted:#a8a29a;--accent:#ffb86b;--accent2:#7dd3fc;--line:rgba(255,255,255,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");z-index:50}
+.glow{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;z-index:0}
+.g1{width:420px;height:420px;background:#3b2d5c;top:-140px;right:-120px;animation:drift 14s ease-in-out infinite alternate}
+.g2{width:340px;height:340px;background:#14324a;bottom:-100px;left:-120px;animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-36px,28px) scale(1.08)}}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-family:system-ui,sans-serif;font-size:14px}
+.logo{font-weight:700;letter-spacing:.04em}
+.logo span{color:var(--accent)}
+nav a{color:var(--ink);text-decoration:none}
+.dm-btn{padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.dm-btn:active{transform:scale(.96)}
+.hero{padding:64px 0 54px;max-width:760px}
+.eyebrow{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--accent2);letter-spacing:.06em;margin-bottom:18px}
+h1{font-size:clamp(38px,8.5vw,68px);line-height:1.04;font-weight:400;letter-spacing:-.01em}
+h1 em{color:var(--accent);font-style:italic}
+.hero p{margin-top:22px;font-size:18px;color:var(--muted);max-width:560px}
+.hero-cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;font-family:system-ui,sans-serif}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.btn:active{transform:scale(.96)}
+.btn-solid{background:var(--accent);color:#1a1206}
+.btn-glass{color:var(--ink);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+section{padding:52px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(27px,5.5vw,40px);font-weight:400;margin-bottom:8px}
+.sub{color:var(--muted);max-width:540px;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:24px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.card:nth-child(2){transform:translateY(10px)}
+.card h3{font-size:20px;font-weight:400;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.tag{display:inline-block;font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;color:var(--accent);border:1px solid rgba(255,184,107,.4);border-radius:999px;padding:3px 10px;margin-bottom:14px}
+.work .card{min-height:190px;display:flex;flex-direction:column;justify-content:flex-end}
+.work .card::before{content:"";display:block;height:74px;border-radius:12px;margin-bottom:18px;background:linear-gradient(135deg,rgba(255,184,107,.5),rgba(125,211,252,.35));opacity:.85}
+.work .card:nth-child(2)::before{background:linear-gradient(135deg,rgba(244,114,182,.45),rgba(255,184,107,.4))}
+.work .card:nth-child(3)::before{background:linear-gradient(135deg,rgba(125,211,252,.45),rgba(167,139,250,.4))}
+.work .card:nth-child(4)::before{background:linear-gradient(135deg,rgba(110,231,183,.4),rgba(125,211,252,.35))}
+.price{font-size:44px;color:var(--accent)}
+.price small{font-size:16px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;counter-reset:step}
+.step{padding:22px 4px}
+.step b{font-family:ui-monospace,monospace;color:var(--accent2);font-weight:400;font-size:13px}
+.step h3{font-weight:400;font-size:19px;margin:8px 0 6px}
+.step p{color:var(--muted);font-size:15px}
+details{border-bottom:1px solid var(--line);padding:18px 2px}
+summary{cursor:pointer;font-size:18px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--accent)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;max-width:640px}
+.final{text-align:left;padding:70px 0 90px}
+.final h2{font-size:clamp(32px,7vw,54px);max-width:640px}
+footer{padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-family:system-ui,sans-serif;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:var(--accent2);text-decoration:none}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:640px){.card:nth-child(2){transform:none}.hero{padding:44px 0 40px}section{padding:42px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<div class="wrap">
+<nav>
+  <div class="logo">softcoded<span>pixel</span></div>
+  <a class="dm-btn" href="https://instagram.com/softcodedpixel">DM @softcodedpixel</a>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">EMRAN · WEB DEVELOPER</div>
+  <h1>Still answering order DMs at <em>11&nbsp;p.m.?</em></h1>
+  <p>I build websites for small businesses — your real photos, your real prices, and an order button that sends you everything in one message. No more "price?" in the comments.</p>
+  <div class="hero-cta">
+    <a class="btn btn-solid" href="https://instagram.com/softcodedpixel">DM me for your website</a>
+    <a class="btn btn-glass" href="#work">See demo work</a>
+  </div>
+</header>
+
+<section class="reveal">
+  <h2>What you get</h2>
+  <p class="sub">Not a template with your name pasted on. Built around how your customers actually order.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">SHOP</span><h3>Your products, properly shown</h3><p>Clean product cards with your own photos and prices set — so customers stop asking and start ordering.</p></div>
+    <div class="card"><span class="tag">ORDERS</span><h3>One-tap ordering</h3><p>Customers pick size, flavor, date — whatever your business needs — and the full order lands in your DMs, ready to confirm.</p></div>
+    <div class="card"><span class="tag">OWNER</span><h3>You stay in control</h3><p>Change prices, mark things sold out, add new products yourself. No developer needed for the small stuff.</p></div>
+  </div>
+</section>
+
+<section class="work reveal" id="work">
+  <h2>Demo work</h2>
+  <p class="sub">Concept demos I've built for real small businesses — bakeries, florists, candle makers, boutiques. Yours could be next.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">CONCEPT DEMO</span><h3>Bakery storefront</h3><p>Cake builder with theme, servings and date — orders arrive complete, not as twenty questions.</p></div>
+    <div class="card"><span class="tag">CONCEPT DEMO</span><h3>Florist shop</h3><p>Bouquet customizer with colors and budget, built from the shop's own photos.</p></div>
+    <div class="card"><span class="tag">CONCEPT DEMO</span><h3>Candle store</h3><p>Scents, sizes and gift options laid out like a real shelf, prices on everything.</p></div>
+    <div class="card"><span class="tag">CONCEPT DEMO</span><h3>Boutique</h3><p>New drops, sizes and one-tap DM ordering for a mobile-first crowd.</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Pricing</h2>
+  <p class="sub">One clear fee, agreed before we start. No monthly surprises from me.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">STARTING AT</span><div class="price">$300</div><p>Most small-business sites land between $350–$650 depending on products and features. I'll quote your exact fee upfront — in the first conversation, not after.</p></div>
+    <div class="card"><span class="tag">INCLUDED</span><h3>Everything to launch</h3><p>Design, product setup with your photos and prices, ordering flow, owner controls, and launch help.</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>How it works</h2>
+  <p class="sub">Simple on purpose.</p>
+  <div class="steps">
+    <div class="step"><b>01</b><h3>You DM me</h3><p>Tell me about your business. I'll look at your page and your products first.</p></div>
+    <div class="step"><b>02</b><h3>You see a demo</h3><p>I build a concept demo with your real products so you can judge the work, not a promise.</p></div>
+    <div class="step"><b>03</b><h3>We agree the fee</h3><p>Total price upfront. Then I finish the full site with your changes.</p></div>
+    <div class="step"><b>04</b><h3>You launch</h3><p>Link in your bio, orders coming in complete. You control prices and products.</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Questions</h2>
+  <details><summary>I only sell through Instagram. Do I need this?</summary><p>If customers keep asking prices, sizes and dates in DMs, a website answers all of that before they message you. Instagram brings them in; the site closes the order.</p></details>
+  <details><summary>Will it use my real photos and prices?</summary><p>Yes — your own product photos, prices set on every item. You can adjust anything.</p></details>
+  <details><summary>Can I update it myself?</summary><p>Yes. Owner controls let you change prices, add products and mark items sold out without touching code.</p></details>
+  <details><summary>How do I start?</summary><p>DM <a href="https://instagram.com/softcodedpixel" style="color:var(--accent2)">@softcodedpixel</a> on Instagram and tell me what you sell. That's it.</p></details>
+</section>
+
+<section class="final reveal">
+  <h2>Your customers are already looking. Give them somewhere to land.</h2>
+  <div class="hero-cta">
+    <a class="btn btn-solid" href="https://instagram.com/softcodedpixel">DM @softcodedpixel</a>
+  </div>
+</section>
+
+<footer>
+  <div>© Softcoded Pixel — Emran, web developer</div>
+  <a href="https://instagram.com/softcodedpixel">instagram.com/softcodedpixel</a>
+</footer>
+</div>
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
