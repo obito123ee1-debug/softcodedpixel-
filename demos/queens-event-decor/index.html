@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Concept demo for event decor in Queens, New York — balloon garlands, backdrops, and table styling.">
+<title>Event Decor · Queens, New York — Concept Demo</title>
+<style>
+  :root{
+    --ink:#33241f;
+    --muted:#7a655c;
+    --cream:#fff8f0;
+    --paper:#fffdf9;
+    --blush:#e8a2a2;
+    --blush-soft:#f7dcd4;
+    --rose:#b95f63;
+    --sage:#8fa98a;
+    --gold:#c69a4a;
+    --gold-soft:#f0dfba;
+    --line:#ecdccf;
+    --p1:#e8a2a2;
+    --p2:#f3c6b8;
+    --p3:#c69a4a;
+    --radius:22px;
+    --shadow:0 18px 40px rgba(84,50,35,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:hidden;max-width:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.12;letter-spacing:-.01em}
+  img,svg{max-width:100%;display:block}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:8px}
+  .wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+
+  /* Floating liquid-glass nav (the only glass surface) */
+  .nav{
+    position:fixed;top:14px;left:50%;transform:translateX(-50%);
+    width:min(1060px,calc(100% - 28px));z-index:50;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 12px 10px 16px;border-radius:999px;
+    background:rgba(255,251,244,.62);
+    -webkit-backdrop-filter:blur(18px) saturate(1.6);
+    backdrop-filter:blur(18px) saturate(1.6);
+    border:1px solid rgba(255,255,255,.75);
+    box-shadow:0 10px 32px rgba(84,50,35,.16),inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+  .brand-mark{
+    flex:0 0 auto;width:34px;height:34px;border-radius:17px 17px 10px 10px;
+    background:linear-gradient(160deg,var(--blush-soft),var(--gold-soft));
+    border:1.5px solid var(--gold);position:relative;
+  }
+  .brand-mark::after{
+    content:"";position:absolute;inset:7px 8px 5px;border-radius:12px 12px 6px 6px;
+    border:1.5px solid var(--rose);border-bottom:none;
+  }
+  .brand-text{font-family:Georgia,serif;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-text small{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .nav-links{display:flex;align-items:center;gap:4px}
+  .nav-links a{text-decoration:none;font-size:.9rem;font-weight:600;padding:8px 12px;border-radius:999px;color:var(--ink)}
+  .nav-links a:hover{background:rgba(255,255,255,.65)}
+  .nav-cta{background:var(--ink);color:#fff8f0 !important}
+  .nav-cta:hover{background:var(--rose)}
+
+  /* Hero */
+  .hero{padding:132px 0 54px;position:relative;
+    background:
+      radial-gradient(560px 340px at 88% 8%,rgba(247,220,212,.9),transparent 65%),
+      radial-gradient(520px 360px at 4% 30%,rgba(240,223,186,.75),transparent 65%),
+      var(--cream);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
+  .demo-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#fff;border:1.5px dashed var(--rose);color:var(--rose);
+    font-size:.8rem;font-weight:700;letter-spacing:.02em;
+    padding:7px 14px;border-radius:999px;margin-bottom:20px;
+  }
+  .demo-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rose);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.55}}
+  .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+  .hero h1{font-size:clamp(2.35rem,6vw,4rem);margin-bottom:18px}
+  .hero h1 em{font-style:italic;color:var(--rose)}
+  .hero p.lead{font-size:1.08rem;color:var(--muted);max-width:34rem;margin-bottom:26px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:none;
+    padding:14px 24px;border-radius:999px;font-weight:700;font-size:.98rem;
+    transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+  }
+  .btn-primary{background:var(--rose);color:#fff;box-shadow:0 12px 26px rgba(185,95,99,.32)}
+  .btn-primary:hover{transform:translateY(-2px);background:#a44e52}
+  .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:var(--gold)}
+  .hero-points{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.9rem;color:var(--muted);list-style:none}
+  .hero-points li{display:flex;align-items:center;gap:7px}
+  .hero-points li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sage)}
+
+  .scene-card{
+    background:linear-gradient(170deg,#fffdf9,#fdf1e4);
+    border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow);
+    padding:18px 18px 8px;position:relative;overflow:hidden;
+  }
+  .scene-card::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(300px 180px at 80% 0%,rgba(240,223,186,.55),transparent 70%);
+  }
+  .scene-caption{
+    display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:10px 6px 12px;font-size:.82rem;color:var(--muted);position:relative;
+  }
+  .scene-caption strong{color:var(--ink)}
+  .balloon{transform-origin:center;animation:floaty 4.6s ease-in-out infinite}
+  .balloon.slow{animation-duration:6.2s;animation-delay:-1.6s}
+  .balloon.fast{animation-duration:3.8s;animation-delay:-.8s}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-11px) rotate(1.4deg)}}
+  .sway{transform-origin:top center;animation:sway 5.5s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+  .twinkle{animation:twinkle 2.6s ease-in-out infinite;transform-origin:center}
+  .twinkle.d1{animation-delay:-.9s}.twinkle.d2{animation-delay:-1.7s}
+  @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+  .flame{transform-origin:bottom center;animation:flicker 1.4s ease-in-out infinite}
+  @keyframes flicker{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.18) rotate(2deg)}}
+
+  /* Marquee */
+  .marquee{overflow:hidden;background:var(--ink);color:#f7e8d8;padding:13px 0}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite}
+  .marquee span{white-space:nowrap;font-family:Georgia,serif;font-style:italic;font-size:1rem;padding-right:14px}
+  .marquee b{color:var(--gold-soft);font-weight:400;padding-right:14px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  section{padding:72px 0}
+  .section-head{max-width:640px;margin-bottom:36px}
+  .section-head h2{font-size:clamp(1.8rem,4.4vw,2.6rem);margin-bottom:12px}
+  .section-head p{color:var(--muted)}
+  .alt{background:#fff;border-block:1px solid var(--line)}
+
+  /* Occasions */
+  .occ-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .occ{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;transition:transform .3s ease,box-shadow .3s ease;
+  }
+  .occ:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .occ .dot{width:44px;height:44px;border-radius:50% 50% 50% 6px;margin-bottom:14px;animation:floaty 5s ease-in-out infinite}
+  .occ:nth-child(1) .dot{background:radial-gradient(circle at 32% 30%,#f9d9d2,var(--blush))}
+  .occ:nth-child(2) .dot{background:radial-gradient(circle at 32% 30%,#e6efdf,var(--sage));animation-delay:-1.2s}
+  .occ:nth-child(3) .dot{background:radial-gradient(circle at 32% 30%,#f7ead0,var(--gold));animation-delay:-2.1s}
+  .occ:nth-child(4) .dot{background:radial-gradient(circle at 32% 30%,#e7ddf2,#a58ac2);animation-delay:-.6s}
+  .occ h3{font-size:1.12rem;margin-bottom:6px}
+  .occ p{font-size:.92rem;color:var(--muted)}
+
+  /* Packages */
+  .pkg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+  .pkg{
+    background:var(--paper);border:1px solid var(--line);border-radius:26px;
+    padding:24px 22px;display:flex;flex-direction:column;position:relative;
+    transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+  }
+  .pkg:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .pkg.featured{border:2px solid var(--rose);background:linear-gradient(175deg,#fff,#fdf0ea)}
+  .pkg-tag{
+    position:absolute;top:-13px;left:20px;background:var(--rose);color:#fff;
+    font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:5px 12px;border-radius:999px;
+  }
+  .pkg h3{font-size:1.22rem;margin-bottom:6px}
+  .pkg .for{font-size:.9rem;color:var(--muted);margin-bottom:16px}
+  .price{font-family:Georgia,serif;font-size:1.9rem;line-height:1}
+  .price small{font-size:.85rem;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .estimate{font-size:.78rem;color:var(--gold);font-weight:700;margin:7px 0 16px}
+  .pkg ul{list-style:none;margin-bottom:22px;display:grid;gap:9px;font-size:.92rem;color:#5c463d}
+  .pkg ul li{padding-left:24px;position:relative}
+  .pkg ul li::before{
+    content:"";position:absolute;left:2px;top:7px;width:9px;height:9px;
+    border-radius:50% 50% 50% 2px;background:var(--blush);
+  }
+  .pkg button{
+    margin-top:auto;width:100%;padding:13px;border-radius:999px;font-weight:700;
+    border:1.5px solid var(--ink);background:transparent;color:var(--ink);
+    transition:background .25s ease,color .25s ease,transform .25s ease;
+  }
+  .pkg button:hover{background:var(--ink);color:#fff8f0;transform:translateY(-1px)}
+  .pkg.featured button{background:var(--rose);border-color:var(--rose);color:#fff}
+  .pkg.featured button:hover{background:#a44e52}
+  .addon{
+    margin-top:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+    background:#fdf6ea;border:1px dashed var(--gold);border-radius:var(--radius);padding:16px 20px;
+    font-size:.94rem;color:#5c463d;
+  }
+  .addon strong{color:var(--ink)}
+  .gem{flex:0 0 auto;animation:floaty 4.4s ease-in-out infinite}
+
+  /* How it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .step .num{
+    width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    background:var(--ink);color:#f7e8d8;font-family:Georgia,serif;font-size:1.05rem;margin-bottom:14px;
+  }
+  .step h3{font-size:1.1rem;margin-bottom:6px}
+  .step p{font-size:.93rem;color:var(--muted)}
+
+  /* Builder */
+  .builder-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+  .builder-panel{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:var(--shadow)}
+  .builder-panel h3{font-size:1.05rem;margin:20px 0 10px}
+  .builder-panel h3:first-child{margin-top:0}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{
+    border:1.5px solid var(--line);background:#fff;color:var(--ink);
+    padding:10px 16px;border-radius:999px;font-weight:600;font-size:.92rem;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease;
+  }
+  .chip:hover{transform:translateY(-1px);border-color:var(--gold)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff8f0}
+  .swatches{display:inline-flex}
+  .swatches i{width:15px;height:15px;border-radius:50%;border:2px solid #fff;margin-left:-5px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+  .swatches i:first-child{margin-left:0}
+
+  .preview{
+    background:linear-gradient(175deg,#fffdf9,#fdf1e4);
+    border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:var(--shadow);
+    position:sticky;top:96px;
+  }
+  .mini-arch{
+    height:190px;border-radius:110px 110px 18px 18px;position:relative;overflow:hidden;
+    background:#fdf1e4;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--p2) 45%,#fff),#fff8f0);
+    border:2px solid var(--line);
+    border-color:color-mix(in srgb,var(--p3) 55%,#fff);
+    transition:background .5s ease,border-color .5s ease;margin-bottom:18px;
+  }
+  .mini-arch::after{
+    content:"";position:absolute;left:50%;bottom:26px;transform:translateX(-50%);
+    width:62%;height:34px;border-radius:8px;
+    background:linear-gradient(180deg,#fff,#f3e4d2);border:1px solid var(--line);
+    box-shadow:0 8px 16px rgba(84,50,35,.12);
+  }
+  .mini-balloon{
+    position:absolute;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;
+    animation:floaty 4.8s ease-in-out infinite;transition:background .5s ease;
+  }
+  .mb1{width:52px;height:64px;left:12%;top:26px;background:radial-gradient(circle at 32% 28%,#fff8,var(--p1))}
+  .mb2{width:40px;height:50px;left:24%;top:64px;background:radial-gradient(circle at 32% 28%,#fff8,var(--p2));animation-delay:-1.4s}
+  .mb3{width:56px;height:68px;right:11%;top:20px;background:radial-gradient(circle at 32% 28%,#fff8,var(--p3));animation-delay:-2.2s}
+  .mb4{width:38px;height:48px;right:25%;top:70px;background:radial-gradient(circle at 32% 28%,#fff8,var(--p1));animation-delay:-.7s}
+  .mini-sign{
+    position:absolute;left:50%;top:44px;transform:translateX(-50%);
+    font-family:Georgia,serif;font-style:italic;font-size:1.05rem;color:var(--ink);
+    background:rgba(255,255,255,.82);padding:6px 16px;border-radius:999px;white-space:nowrap;
+    max-width:92%;overflow:hidden;text-overflow:ellipsis;
+  }
+  .preview h3{font-size:1.08rem;margin-bottom:10px}
+  .message{
+    background:#fff;border:1.5px dashed var(--gold);border-radius:18px;
+    padding:16px 18px;font-size:.95rem;white-space:pre-wrap;word-break:break-word;color:#4a362e;
+  }
+  .copy-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+  .copy-status{font-size:.9rem;font-weight:700;color:var(--sage);min-height:1.2em}
+  .preview-note{font-size:.85rem;color:var(--muted);margin-top:12px}
+
+  /* Lookbook */
+  .look-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .look{border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--paper);transition:transform .3s ease,box-shadow .3s ease}
+  .look:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .look-scene{height:180px;position:relative;overflow:hidden}
+  .look-scene .arch{
+    position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);
+    width:150px;height:168px;border-radius:80px 80px 0 0;
+  }
+  .look-scene .arch::after{content:"";position:absolute;inset:16px 16px 0;border-radius:64px 64px 0 0;background:rgba(255,255,255,.55)}
+  .look-scene .b{position:absolute;border-radius:50%/55% 55% 45% 45%;animation:floaty 5s ease-in-out infinite}
+  .look-1{background:linear-gradient(180deg,#fbe9e2,#fff6ee)} .look-1 .arch{background:#f3c6b8}
+  .look-1 .b1{width:46px;height:56px;left:16%;top:22px;background:radial-gradient(circle at 32% 28%,#fff9,#e8a2a2)}
+  .look-1 .b2{width:36px;height:44px;right:15%;top:40px;background:radial-gradient(circle at 32% 28%,#fff9,#c69a4a);animation-delay:-1.5s}
+  .look-2{background:linear-gradient(180deg,#eaf1e4,#fbfaf2)} .look-2 .arch{background:#b9cbb2}
+  .look-2 .b1{width:46px;height:56px;left:16%;top:22px;background:radial-gradient(circle at 32% 28%,#fff9,#8fa98a)}
+  .look-2 .b2{width:36px;height:44px;right:15%;top:40px;background:radial-gradient(circle at 32% 28%,#fff9,#e9dcc0);animation-delay:-1.5s}
+  .look-3{background:linear-gradient(180deg,#ece4f6,#fdfaff)} .look-3 .arch{background:#c9b6e2}
+  .look-3 .b1{width:46px;height:56px;left:16%;top:22px;background:radial-gradient(circle at 32% 28%,#fff9,#a58ac2)}
+  .look-3 .b2{width:36px;height:44px;right:15%;top:40px;background:radial-gradient(circle at 32% 28%,#fff9,#f0c9d8);animation-delay:-1.5s}
+  .look-body{padding:18px 20px 20px}
+  .look-body h3{font-size:1.08rem;margin-bottom:5px}
+  .look-body p{font-size:.9rem;color:var(--muted)}
+
+  /* FAQ */
+  .faq{display:grid;gap:12px;max-width:780px}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:4px 20px}
+  summary{cursor:pointer;font-weight:700;padding:15px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:Georgia,serif;font-size:1.35rem;color:var(--rose);transition:transform .3s ease;flex:0 0 auto}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);font-size:.95rem;padding-bottom:17px}
+
+  .closing{
+    text-align:center;background:linear-gradient(165deg,#3a2a24,#57392f);color:#f9ecdc;
+    border-radius:32px;padding:52px 26px;position:relative;overflow:hidden;
+  }
+  .closing h2{font-size:clamp(1.9rem,5vw,2.8rem);margin-bottom:14px}
+  .closing p{color:#e6d3bd;max-width:34rem;margin:0 auto 26px}
+  .closing .btn-primary{background:var(--blush);color:#3a2a24;box-shadow:none}
+  .closing .btn-primary:hover{background:#f0b8b8}
+
+  footer{padding:38px 0 46px;text-align:center;color:var(--muted);font-size:.9rem}
+  footer .foot-brand{font-family:Georgia,serif;font-size:1.05rem;color:var(--ink);margin-bottom:8px}
+  footer .demo-line{
+    display:inline-block;border:1.5px dashed var(--rose);color:var(--rose);font-weight:700;
+    padding:6px 14px;border-radius:999px;margin:10px 0 12px;font-size:.82rem;background:#fff;
+  }
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:920px){
+    .hero-grid,.builder-grid{grid-template-columns:1fr}
+    .preview{position:static}
+    .occ-grid,.pkg-grid{grid-template-columns:repeat(2,1fr)}
+    .look-grid,.steps{grid-template-columns:1fr}
+    .look-grid{max-width:520px}
+  }
+  @media (max-width:560px){
+    .wrap{width:calc(100% - 32px)}
+    section{padding:54px 0}
+    .hero{padding:118px 0 44px}
+    .nav{padding:8px 8px 8px 12px}
+    .brand-text{font-size:.92rem}
+    .brand-text small{display:none}
+    .nav-links a:not(.nav-cta){display:none}
+    .nav-links a{padding:9px 15px;font-size:.88rem}
+    .occ-grid,.pkg-grid{grid-template-columns:1fr}
+    .builder-panel,.preview{padding:20px}
+    .hero-actions .btn{flex:1 1 auto;justify-content:center}
+    .mini-sign{font-size:.95rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Event Decor, Queens, New York">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-text">Event Decor<small>Queens · New York</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Page sections">
+    <a href="#packages">Packages</a>
+    <a href="#looks">Looks</a>
+    <a href="#faq">Questions</a>
+    <a class="nav-cta" href="#builder">Build inquiry</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="demo-pill">Concept demo — not the live website</span>
+        <p class="eyebrow">Event Decor · Queens, New York</p>
+        <h1>A room that feels like <em>the celebration.</em></h1>
+        <p class="lead">Balloon garlands, soft backdrops, and styled tables for birthdays, baby showers, and small gatherings — set up with care, in colors that match your day.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#packages">See packages</a>
+          <a class="btn btn-ghost" href="#builder">Build your inquiry</a>
+        </div>
+        <ul class="hero-points">
+          <li>Colors matched to your theme</li>
+          <li>Setup in Queens</li>
+          <li>Order by message</li>
+        </ul>
+      </div>
+
+      <div class="scene-card" role="img" aria-label="Illustration of a blush and gold party backdrop with balloons and a styled dessert table">
+        <svg viewBox="0 0 520 400" aria-hidden="true" focusable="false">
+          <ellipse cx="260" cy="368" rx="205" ry="18" fill="#f0dfba" opacity=".65"/>
+          <path d="M150 360 V170 a110 110 0 0 1 220 0 V360 Z" fill="#f7dcd4"/>
+          <path d="M178 360 V182 a82 82 0 0 1 164 0 V360 Z" fill="#fff6ee"/>
+          <path d="M150 360 V170 a110 110 0 0 1 220 0 V360" fill="none" stroke="#c69a4a" stroke-width="3"/>
+          <g class="sway">
+            <path d="M118 96 q6 44 -4 84" fill="none" stroke="#b95f63" stroke-width="1.6" stroke-dasharray="3 4"/>
+            <path d="M402 88 q-6 46 4 88" fill="none" stroke="#8fa98a" stroke-width="1.6" stroke-dasharray="3 4"/>
+          </g>
+          <g class="balloon">
+            <ellipse cx="112" cy="66" rx="34" ry="42" fill="#e8a2a2"/>
+            <ellipse cx="100" cy="50" rx="11" ry="16" fill="#ffffff" opacity=".45"/>
+            <path d="M108 108 h8 l-4 9 Z" fill="#b95f63"/>
+          </g>
+          <g class="balloon slow">
+            <ellipse cx="156" cy="98" rx="26" ry="33" fill="#f3c6b8"/>
+            <ellipse cx="147" cy="86" rx="8" ry="12" fill="#ffffff" opacity=".5"/>
+            <path d="M152 131 h8 l-4 8 Z" fill="#c69a4a"/>
+          </g>
+          <g class="balloon fast">
+            <ellipse cx="408" cy="58" rx="36" ry="45" fill="#c69a4a"/>
+            <ellipse cx="395" cy="41" rx="11" ry="17" fill="#ffffff" opacity=".45"/>
+            <path d="M404 103 h8 l-4 9 Z" fill="#a67c33"/>
+          </g>
+          <g class="balloon slow">
+            <ellipse cx="366" cy="96" rx="25" ry="32" fill="#8fa98a"/>
+            <ellipse cx="358" cy="84" rx="8" ry="11" fill="#ffffff" opacity=".5"/>
+            <path d="M362 128 h8 l-4 8 Z" fill="#6d8567"/>
+          </g>
+          <g>
+            <circle cx="168" cy="140" r="13" fill="#e8a2a2"/><circle cx="192" cy="118" r="11" fill="#f0dfba"/>
+            <circle cx="220" cy="102" r="12" fill="#f3c6b8"/><circle cx="252" cy="94" r="11" fill="#8fa98a"/>
+            <circle cx="284" cy="96" r="12" fill="#e8a2a2"/><circle cx="314" cy="106" r="11" fill="#f0dfba"/>
+            <circle cx="340" cy="124" r="12" fill="#f3c6b8"/><circle cx="358" cy="148" r="11" fill="#c69a4a"/>
+          </g>
+          <text x="260" y="196" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#33241f">oh happy day</text>
+          <g>
+            <rect x="160" y="300" width="200" height="14" rx="6" fill="#ffffff" stroke="#ecdccf"/>
+            <path d="M168 314 h184 l10 46 H158 Z" fill="#fdf1e4" stroke="#ecdccf"/>
+            <rect x="232" y="258" width="56" height="42" rx="7" fill="#ffffff" stroke="#ecdccf"/>
+            <path d="M232 272 q9 10 18 0 q9 10 19 0 q9 10 19 0 v-7 a7 7 0 0 0 -7 -7 h-42 a7 7 0 0 0 -7 7 Z" fill="#e8a2a2"/>
+            <rect x="256" y="238" width="7" height="20" rx="3" fill="#f0dfba"/>
+            <ellipse class="flame" cx="259.5" cy="232" rx="5" ry="8" fill="#e9a13b"/>
+            <circle cx="198" cy="290" r="13" fill="#ffffff" stroke="#ecdccf"/>
+            <circle cx="198" cy="290" r="7" fill="#f7dcd4"/>
+            <circle cx="324" cy="290" r="13" fill="#ffffff" stroke="#ecdccf"/>
+            <circle cx="324" cy="290" r="7" fill="#e6efdf"/>
+            <path d="M196 300 v-26 M188 274 q8 -12 16 0 q-8 7 -16 0" fill="#8fa98a"/>
+            <path d="M326 300 v-26 M318 274 q8 -12 16 0 q-8 7 -16 0" fill="#e8a2a2"/>
+          </g>
+          <path class="twinkle" d="M84 176 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4 Z" fill="#c69a4a"/>
+          <path class="twinkle d1" d="M440 168 l3.5 10 10 3.5 -10 3.5 -3.5 10 -3.5 -10 -10 -3.5 10 -3.5 Z" fill="#b95f63"/>
+          <path class="twinkle d2" d="M398 238 l3 8.5 8.5 3 -8.5 3 -3 8.5 -3 -8.5 -8.5 -3 8.5 -3 Z" fill="#8fa98a"/>
+          <circle cx="102" cy="262" r="5" fill="#f0dfba"/>
+          <circle cx="430" cy="300" r="6" fill="#f7dcd4"/>
+        </svg>
+        <div class="scene-caption">
+          <span><strong>Backdrop + garland</strong> in blush &amp; gold</span>
+          <span>Colors can be mixed for your theme</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>balloon garlands</span><b>✦</b><span>photo backdrops</span><b>✦</b><span>table styling</span><b>✦</b><span>baby showers</span><b>✦</b><span>birthdays</span><b>✦</b><span>small gatherings</span><b>✦</b>
+      <span>balloon garlands</span><b>✦</b><span>photo backdrops</span><b>✦</b><span>table styling</span><b>✦</b><span>baby showers</span><b>✦</b><span>birthdays</span><b>✦</b><span>small gatherings</span><b>✦</b>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Made for the day</p>
+        <h2>Small parties, dressed up properly</h2>
+        <p>Pick the occasion, share your colors, and the setup is styled around it — at home, in a hall, or wherever your people gather in Queens.</p>
+      </div>
+      <div class="occ-grid">
+        <article class="occ reveal"><div class="dot" aria-hidden="true"></div><h3>Birthdays</h3><p>A garland over the cake table and a backdrop ready for photos with everyone.</p></article>
+        <article class="occ reveal"><div class="dot" aria-hidden="true"></div><h3>Baby showers</h3><p>Soft colors, a gentle arch, and a sweet table for gifts, games, and treats.</p></article>
+        <article class="occ reveal"><div class="dot" aria-hidden="true"></div><h3>Bridal &amp; engagement</h3><p>An elegant corner for toasts and pictures, in cream, gold, or your palette.</p></article>
+        <article class="occ reveal"><div class="dot" aria-hidden="true"></div><h3>Family gatherings</h3><p>Anniversaries and get-togethers that deserve a little more than folding chairs.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="packages">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Packages</p>
+        <h2>Start with a package, then make it yours</h2>
+        <p>Every price below is a starting estimate — the final quote can be adjusted for size, colors, and details. Tap a package to drop it into the inquiry builder.</p>
+      </div>
+      <div class="pkg-grid">
+        <article class="pkg reveal">
+          <h3>Balloon Garland</h3>
+          <p class="for">The classic pop of color over a table, doorway, or wall.</p>
+          <p class="price"><small>from</small> $185</p>
+          <p class="estimate">Starting estimate — final quote can be adjusted</p>
+          <ul>
+            <li>Organic garland in your colors</li>
+            <li>Mixed balloon sizes for fullness</li>
+            <li>Greenery or foil accents on request</li>
+          </ul>
+          <button type="button" data-package="Balloon garland">Add to inquiry</button>
+        </article>
+
+        <article class="pkg featured reveal">
+          <span class="pkg-tag">Most loved look</span>
+          <h3>Backdrop Styling</h3>
+          <p class="for">An arch backdrop with garland — the photo corner everyone gathers at.</p>
+          <p class="price"><small>from</small> $260</p>
+          <p class="estimate">Starting estimate — final quote can be adjusted</p>
+          <ul>
+            <li>Arch backdrop in your palette</li>
+            <li>Balloon garland draped to one side</li>
+            <li>Sign or lettering space in the center</li>
+          </ul>
+          <button type="button" data-package="Backdrop styling">Add to inquiry</button>
+        </article>
+
+        <article class="pkg reveal">
+          <h3>Table Styling</h3>
+          <p class="for">Dessert or welcome table, dressed so the details photograph well.</p>
+          <p class="price"><small>from</small> $240</p>
+          <p class="estimate">Starting estimate — final quote can be adjusted</p>
+          <ul>
+            <li>Runner, stands, and layered heights</li>
+            <li>Cake and treat display styling</li>
+            <li>Small floral or greenery touches</li>
+          </ul>
+          <button type="button" data-package="Table styling">Add to inquiry</button>
+        </article>
+
+        <article class="pkg reveal">
+          <h3>Full Event Setup</h3>
+          <p class="for">Backdrop, garland, and tables together — one matched look for the room.</p>
+          <p class="price"><small>from</small> $520</p>
+          <p class="estimate">Starting estimate — final quote can be adjusted</p>
+          <ul>
+            <li>Backdrop with full balloon garland</li>
+            <li>Dessert and welcome table styling</li>
+            <li>One color story across the space</li>
+          </ul>
+          <button type="button" data-package="Full event setup">Add to inquiry</button>
+        </article>
+      </div>
+
+      <div class="addon reveal">
+        <svg class="gem" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L21 9 L12 22 L3 9 Z" fill="#f0dfba" stroke="#c69a4a" stroke-width="1.4"/><path d="M3 9 H21 M12 2 L8.5 9 L12 22 L15.5 9 L12 2" fill="none" stroke="#c69a4a" stroke-width="1.1"/></svg>
+        <p><strong>A little sparkle, too.</strong> Ask about small jewelry accents for the guest of honor when you send your inquiry — a finishing touch alongside the decor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">How ordering works</p>
+        <h2>Three easy steps</h2>
+      </div>
+      <div class="steps">
+        <article class="step reveal"><div class="num">1</div><h3>Pick your look</h3><p>Choose a package and colors below, or bring a photo of a style you love.</p></article>
+        <article class="step reveal"><div class="num">2</div><h3>Send the message</h3><p>Copy the ready-made inquiry from the builder and send it by message to order.</p></article>
+        <article class="step reveal"><div class="num">3</div><h3>Celebrate</h3><p>Confirm the date and details together, then enjoy a room that is ready for photos.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="builder">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Inquiry builder</p>
+        <h2>Build your message in a few taps</h2>
+        <p>Choose an event, colors, and package. Your message updates as you go — copy it and send it by message to ask about your date.</p>
+      </div>
+
+      <div class="builder-grid">
+        <div class="builder-panel reveal">
+          <h3>What are we celebrating?</h3>
+          <div class="chips" data-group="event">
+            <button type="button" class="chip" aria-pressed="true">Birthday</button>
+            <button type="button" class="chip" aria-pressed="false">Baby shower</button>
+            <button type="button" class="chip" aria-pressed="false">Bridal shower</button>
+            <button type="button" class="chip" aria-pressed="false">Anniversary</button>
+            <button type="button" class="chip" aria-pressed="false">Small gathering</button>
+          </div>
+
+          <h3>Color palette</h3>
+          <div class="chips" data-group="colors">
+            <button type="button" class="chip" aria-pressed="true" data-p1="#e8a2a2" data-p2="#f3c6b8" data-p3="#c69a4a"><span class="swatches" aria-hidden="true"><i style="background:#e8a2a2"></i><i style="background:#f3c6b8"></i><i style="background:#c69a4a"></i></span>Blush &amp; gold</button>
+            <button type="button" class="chip" aria-pressed="false" data-p1="#8fa98a" data-p2="#e6efdf" data-p3="#c69a4a"><span class="swatches" aria-hidden="true"><i style="background:#8fa98a"></i><i style="background:#e6efdf"></i><i style="background:#c69a4a"></i></span>Sage &amp; cream</button>
+            <button type="button" class="chip" aria-pressed="false" data-p1="#a58ac2" data-p2="#e7ddf2" data-p3="#f0c9d8"><span class="swatches" aria-hidden="true"><i style="background:#a58ac2"></i><i style="background:#e7ddf2"></i><i style="background:#f0c9d8"></i></span>Lavender dream</button>
+            <button type="button" class="chip" aria-pressed="false" data-p1="#e4572e" data-p2="#f2a03d" data-p3="#2a9d8f"><span class="swatches" aria-hidden="true"><i style="background:#e4572e"></i><i style="background:#f2a03d"></i><i style="background:#2a9d8f"></i></span>Bold party</button>
+            <button type="button" class="chip" aria-pressed="false" data-p1="#33241f" data-p2="#d8cfc4" data-p3="#c69a4a"><span class="swatches" aria-hidden="true"><i style="background:#33241f"></i><i style="background:#d8cfc4"></i><i style="background:#c69a4a"></i></span>Black &amp; gold</button>
+          </div>
+
+          <h3>Package</h3>
+          <div class="chips" data-group="package">
+            <button type="button" class="chip" aria-pressed="true">Balloon garland</button>
+            <button type="button" class="chip" aria-pressed="false">Backdrop styling</button>
+            <button type="button" class="chip" aria-pressed="false">Table styling</button>
+            <button type="button" class="chip" aria-pressed="false">Full event setup</button>
+            <button type="button" class="chip" aria-pressed="false">Not sure yet</button>
+          </div>
+
+          <h3>Guest count</h3>
+          <div class="chips" data-group="guests">
+            <button type="button" class="chip" aria-pressed="false">Under 20</button>
+            <button type="button" class="chip" aria-pressed="true">20–50</button>
+            <button type="button" class="chip" aria-pressed="false">50+</button>
+          </div>
+
+          <h3>Timing</h3>
+          <div class="chips" data-group="timing">
+            <button type="button" class="chip" aria-pressed="false">This month</button>
+            <button type="button" class="chip" aria-pressed="true">Next month</button>
+            <button type="button" class="chip" aria-pressed="false">Just exploring</button>
+          </div>
+        </div>
+
+        <div class="preview reveal">
+          <div class="mini-arch" aria-hidden="true">
+            <span class="mini-balloon mb1"></span>
+            <span class="mini-balloon mb2"></span>
+            <span class="mini-balloon mb3"></span>
+            <span class="mini-balloon mb4"></span>
+            <span class="mini-sign" id="miniSign">Birthday · Blush &amp; gold</span>
+          </div>
+          <h3>Your inquiry message</h3>
+          <div class="message" id="message" aria-live="polite"></div>
+          <div class="copy-row">
+            <button type="button" class="btn btn-primary" id="copyBtn">Copy message</button>
+            <span class="copy-status" id="copyStatus" role="status"></span>
+          </div>
+          <p class="preview-note">Paste the copied message into a DM to ask about availability and a quote for your date.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="looks">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Style directions</p>
+        <h2>Three moods to start from</h2>
+        <p>Illustrated directions, not fixed designs — colors and shapes can be mixed until the setup feels like your party.</p>
+      </div>
+      <div class="look-grid">
+        <article class="look reveal">
+          <div class="look-scene look-1" aria-hidden="true"><div class="arch"></div><span class="b b1"></span><span class="b b2"></span></div>
+          <div class="look-body"><h3>Blush &amp; gold</h3><p>Warm and romantic — a favorite direction for showers and milestone birthdays.</p></div>
+        </article>
+        <article class="look reveal">
+          <div class="look-scene look-2" aria-hidden="true"><div class="arch"></div><span class="b b1"></span><span class="b b2"></span></div>
+          <div class="look-body"><h3>Sage &amp; cream</h3><p>Calm and garden-fresh, with greenery woven through the garland.</p></div>
+        </article>
+        <article class="look reveal">
+          <div class="look-scene look-3" aria-hidden="true"><div class="arch"></div><span class="b b1"></span><span class="b b2"></span></div>
+          <div class="look-body"><h3>Lavender dream</h3><p>Soft purple layers with a blush accent — sweet without being sugary.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Good to know</p>
+        <h2>Questions, answered simply</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>How do I order?</summary>
+          <p>Build your inquiry above, copy the message, and send it by DM. From there you can confirm your date, colors, and the final quote together.</p>
+        </details>
+        <details>
+          <summary>Can the colors match my theme?</summary>
+          <p>Yes — share your palette or a photo you love in your message, and the garland, backdrop, and table styling can be planned around those colors.</p>
+        </details>
+        <details>
+          <summary>Are the package prices final?</summary>
+          <p>The prices shown are starting estimates. Your final quote can be adjusted for the size of the setup, the colors and details you choose, and your date.</p>
+        </details>
+        <details>
+          <summary>Where is setup available?</summary>
+          <p>Setups are styled for celebrations in Queens, New York. Mention your neighborhood and venue type in your message to check your date.</p>
+        </details>
+        <details>
+          <summary>Can I add a jewelry accent?</summary>
+          <p>Ask in your inquiry about small jewelry accents for the guest of honor — a little sparkle to finish the look alongside the decor.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="closing reveal">
+        <h2>Your date could look like this.</h2>
+        <p>Pick a package, choose your colors, and send the message — it takes less than a minute to ask.</p>
+        <a class="btn btn-primary" href="#builder">Build my inquiry</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-brand">Event Decor · Queens, New York</p>
+    <p>Balloon garlands · Backdrops · Table styling · Full event setups</p>
+    <span class="demo-line">Concept demo — not the live website</span>
+    <p>Prices shown are starting estimates and can be adjusted. Order by message.</p>
+  </div>
+</footer>
+
+<script>
+  var state = {
+    event: "Birthday",
+    colors: "Blush & gold",
+    package: "Balloon garland",
+    guests: "20–50",
+    timing: "Next month"
+  };
+  var messageEl = document.getElementById("message");
+  var signEl = document.getElementById("miniSign");
+  var statusEl = document.getElementById("copyStatus");
+
+  function renderMessage() {
+    var lines = [
+      "Hi! I'd love to ask about event decor in Queens.",
+      "",
+      "Event: " + state.event,
+      "Colors: " + state.colors,
+      "Package: " + state.package,
+      "Guest count: " + state.guests,
+      "Timing: " + state.timing,
+      "",
+      "Could you share availability and a quote for my date? Thank you!"
+    ];
+    messageEl.textContent = lines.join("\n");
+    signEl.textContent = state.event + " · " + state.colors;
+  }
+
+  document.querySelectorAll(".chips").forEach(function (group) {
+    var key = group.getAttribute("data-group");
+    group.querySelectorAll(".chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        group.querySelectorAll(".chip").forEach(function (c) {
+          c.setAttribute("aria-pressed", "false");
+        });
+        chip.setAttribute("aria-pressed", "true");
+        state[key] = chip.textContent.trim();
+        if (key === "colors" && chip.dataset.p1) {
+          document.documentElement.style.setProperty("--p1", chip.dataset.p1);
+          document.documentElement.style.setProperty("--p2", chip.dataset.p2);
+          document.documentElement.style.setProperty("--p3", chip.dataset.p3);
+        }
+        statusEl.textContent = "";
+        renderMessage();
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-package]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var wanted = btn.getAttribute("data-package");
+      var group = document.querySelector('[data-group="package"]');
+      group.querySelectorAll(".chip").forEach(function (chip) {
+        var match = chip.textContent.trim() === wanted;
+        chip.setAttribute("aria-pressed", match ? "true" : "false");
+        if (match) { state.package = wanted; }
+      });
+      statusEl.textContent = "";
+      renderMessage();
+      document.getElementById("builder").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var text = messageEl.textContent;
+    function done() { statusEl.textContent = "Copied — ready to paste into a DM."; }
+    function fallback() {
+      var range = document.createRange();
+      range.selectNodeContents(messageEl);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      try {
+        document.execCommand("copy");
+        done();
+      } catch (e) {
+        statusEl.textContent = "Message selected — copy it to send.";
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  renderMessage();
+</script>
+</body>
+</html>

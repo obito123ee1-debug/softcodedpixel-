@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom Watches · Groveland, Florida — Concept Demo</title>
+<meta name="description" content="Concept demo for custom watches in Groveland, Florida. Pick a style, dial, strap and size, then copy your order message.">
+<style>
+  :root{
+    --paper:#f6f1e7;
+    --paper-2:#efe6d6;
+    --ink:#1d2522;
+    --ink-soft:#4c5651;
+    --deep:#16211d;
+    --deep-2:#1f2f29;
+    --brass:#a97a38;
+    --brass-2:#c99a52;
+    --line:#ddd0ba;
+    --card:#fffdf8;
+    --dial:#1c2b3a;
+    --strap:#7a4b2a;
+    --radius:22px;
+    --shadow:0 24px 50px rgba(35,28,16,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--brass-2);outline-offset:3px;border-radius:8px}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}
+  h2{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.08}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--brass);border-radius:2px}
+  .lead{color:var(--ink-soft);font-size:1.05rem;max-width:56ch}
+
+  /* ---------- floating liquid-glass nav (only glass element) ---------- */
+  .nav-shell{position:fixed;top:14px;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
+  .nav{
+    pointer-events:auto;
+    width:100%;max-width:1060px;
+    display:flex;align-items:center;gap:18px;
+    padding:10px 12px 10px 18px;border-radius:999px;
+    background:rgba(255,252,244,.55);
+    -webkit-backdrop-filter:blur(16px) saturate(160%);
+    backdrop-filter:blur(16px) saturate(160%);
+    border:1px solid rgba(255,255,255,.65);
+    box-shadow:0 12px 34px rgba(40,32,18,.16),inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .brand-mark{
+    flex:0 0 auto;width:38px;height:38px;border-radius:50%;
+    border:2px solid var(--brass);position:relative;background:var(--deep);
+  }
+  .brand-mark::before,.brand-mark::after{content:"";position:absolute;left:50%;top:50%;background:#f3e7cf;border-radius:3px;transform-origin:0 0}
+  .brand-mark::before{width:2px;height:11px;transform:rotate(38deg)}
+  .brand-mark::after{width:2px;height:8px;transform:rotate(-72deg)}
+  .brand-text{line-height:1.15;min-width:0}
+  .brand-text strong{display:block;font-family:Georgia,serif;font-size:1rem;white-space:nowrap}
+  .brand-text span{display:block;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+  .nav-links{margin-left:auto;display:flex;gap:4px}
+  .nav-links a{padding:8px 13px;border-radius:999px;font-size:.92rem;font-weight:600;color:var(--ink-soft);transition:background .2s,color .2s}
+  .nav-links a:hover{background:rgba(255,255,255,.65);color:var(--ink)}
+  .nav-cta{
+    margin-left:6px;flex:0 0 auto;background:var(--deep);color:#f6efdd;
+    padding:11px 19px;border-radius:999px;font-weight:700;font-size:.92rem;
+    transition:transform .2s,background .2s;
+  }
+  .nav-cta:hover{background:var(--deep-2);transform:translateY(-1px)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:138px 0 74px;background:
+    radial-gradient(560px 380px at 88% 8%,rgba(201,154,82,.18),transparent 65%),
+    radial-gradient(480px 360px at 4% 90%,rgba(31,47,41,.10),transparent 65%),
+    var(--paper)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  .demo-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#fff8ea;border:1px dashed var(--brass);color:#7c5a22;
+    padding:7px 14px;border-radius:999px;font-size:.8rem;font-weight:700;margin-bottom:22px;
+  }
+  .demo-pill i{width:8px;height:8px;border-radius:50%;background:var(--brass);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  h1{font-size:clamp(2.55rem,7vw,4.4rem);line-height:1.02;margin:14px 0 18px}
+  h1 em{font-style:italic;color:var(--brass)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;border:0;border-radius:999px;
+    padding:15px 26px;font-weight:750;font-size:.98rem;transition:transform .2s,box-shadow .2s,background .2s;
+  }
+  .btn-dark{background:var(--deep);color:#f6efdd;box-shadow:0 14px 28px rgba(22,33,29,.25)}
+  .btn-dark:hover{transform:translateY(-2px);background:var(--deep-2)}
+  .btn-line{background:transparent;color:var(--ink);border:1.5px solid #c9b995}
+  .btn-line:hover{transform:translateY(-2px);background:#fffaf0}
+  .hero-notes{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;color:var(--ink-soft);font-size:.9rem;font-weight:600}
+  .hero-notes span{display:inline-flex;align-items:center;gap:7px}
+  .hero-notes b{color:var(--brass)}
+
+  .watch-stage{position:relative;max-width:440px;width:100%;margin:0 auto}
+  .stage-ring{
+    position:absolute;inset:4% -2% auto -2%;aspect-ratio:1;border-radius:50%;
+    border:1.5px dashed rgba(169,122,56,.45);
+    animation:spin 46s linear infinite;
+  }
+  .stage-disc{
+    position:absolute;inset:9% 3% auto 3%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fffdf6,#eadfc8 72%);
+    box-shadow:inset 0 0 0 1px rgba(169,122,56,.18),0 30px 60px rgba(60,45,20,.16);
+  }
+  .hero-watch{position:relative;z-index:2;width:min(78%,330px);margin:0 auto;animation:floaty 5.5s ease-in-out infinite;filter:drop-shadow(0 30px 28px rgba(35,28,16,.28))}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-14px) rotate(1.2deg)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .float-chip{
+    position:absolute;z-index:3;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:9px 14px;font-size:.82rem;font-weight:750;
+    box-shadow:0 14px 30px rgba(50,40,20,.15);animation:floaty 6s ease-in-out infinite;
+  }
+  .float-chip small{display:block;font-weight:600;color:var(--ink-soft);font-size:.72rem}
+  .chip-a{top:16%;left:-4%}
+  .chip-b{bottom:13%;right:-4%;animation-delay:-3s}
+
+  /* watch svg parts */
+  .strap-fill{fill:var(--strap);transition:fill .45s}
+  .dial-fill{fill:var(--dial);transition:fill .45s}
+  .second-hand{transform-origin:200px 200px;animation:spin 60s linear infinite}
+  .bezel-dots{transform-origin:200px 200px;animation:spin 90s linear infinite}
+  .dial-shine{transform-origin:200px 200px;animation:shine 7s ease-in-out infinite}
+  @keyframes shine{0%,100%{transform:rotate(-14deg);opacity:.16}50%{transform:rotate(20deg);opacity:.3}}
+
+  /* ---------- marquee ---------- */
+  .marquee{background:var(--deep);color:#e9dcbd;overflow:hidden;padding:15px 0}
+  .marquee-track{display:flex;width:max-content;animation:slide 30s linear infinite}
+  .marquee-track span{padding:0 26px;font-family:Georgia,serif;font-style:italic;font-size:1.02rem;white-space:nowrap}
+  .marquee-track b{color:var(--brass-2);font-style:normal}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0}
+  .section-head{max-width:640px;margin-bottom:40px}
+  .section-head h2{margin:12px 0 12px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,238px),1fr));gap:18px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px;box-shadow:0 10px 26px rgba(50,40,20,.06);
+    transition:transform .25s,box-shadow .25s;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .card-icon{
+    width:56px;height:56px;border-radius:16px;background:var(--paper-2);
+    display:grid;place-items:center;margin-bottom:18px;color:var(--brass);
+  }
+  .card h3{font-size:1.28rem;margin-bottom:8px}
+  .card p{color:var(--ink-soft);font-size:.95rem}
+  .price{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .price strong{font-family:Georgia,serif;font-size:1.35rem}
+  .price span{display:block;font-size:.76rem;color:var(--ink-soft);margin-top:2px}
+
+  /* ---------- builder ---------- */
+  .builder{background:var(--deep);color:#f2ead8;border-radius:36px;margin:0 14px;padding:74px 0}
+  .builder .lead{color:#c8bfa9}
+  .builder-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:46px;align-items:start}
+  .preview-box{
+    background:radial-gradient(circle at 50% 38%,#2a3d35,#1a2822 74%);
+    border:1px solid rgba(233,220,189,.16);border-radius:28px;
+    padding:30px 20px 24px;text-align:center;position:sticky;top:104px;
+  }
+  .preview-watch{width:min(72%,268px);margin:0 auto;transition:transform .45s cubic-bezier(.34,1.4,.5,1)}
+  .preview-name{font-family:Georgia,serif;font-size:1.3rem;margin-top:8px}
+  .preview-sub{color:#c8bfa9;font-size:.9rem}
+  .preview-price{margin-top:16px;display:inline-block;background:rgba(246,241,231,.08);border:1px solid rgba(233,220,189,.25);border-radius:999px;padding:9px 18px;font-weight:750}
+  .preview-price small{display:block;font-weight:600;color:#c8bfa9;font-size:.72rem}
+  .group{margin-bottom:26px}
+  .group h3{font-size:1.05rem;font-family:inherit;font-weight:800;letter-spacing:.02em;margin-bottom:12px}
+  .group h3 span{color:var(--brass-2);font-family:Georgia,serif;font-style:italic;margin-right:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{
+    border:1.5px solid rgba(233,220,189,.32);background:transparent;color:#f2ead8;
+    padding:11px 18px;border-radius:999px;font-weight:650;font-size:.93rem;
+    display:inline-flex;align-items:center;gap:9px;transition:all .2s;
+  }
+  .chip:hover{border-color:var(--brass-2);transform:translateY(-1px)}
+  .chip[aria-pressed="true"]{background:#f2ead8;color:var(--deep);border-color:#f2ead8}
+  .swatch{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.55);flex:0 0 auto}
+  .order-box{background:#101915;border:1px solid rgba(233,220,189,.2);border-radius:20px;padding:22px;margin-top:6px}
+  .order-box h3{font-size:1rem;margin-bottom:12px}
+  .order-text{
+    white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:.88rem;line-height:1.65;color:#e6dcc2;background:rgba(246,241,231,.05);
+    border:1px dashed rgba(233,220,189,.3);border-radius:14px;padding:16px;
+  }
+  .copy-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:16px}
+  .btn-brass{background:var(--brass);color:#fffaf0;box-shadow:0 14px 28px rgba(0,0,0,.3)}
+  .btn-brass:hover{background:var(--brass-2);transform:translateY(-2px)}
+  .copy-note{color:#c8bfa9;font-size:.87rem}
+
+  /* ---------- steps + faq ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;counter-reset:step}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;position:relative;overflow:hidden}
+  .step::before{
+    counter-increment:step;content:"0" counter(step);
+    font-family:Georgia,serif;font-style:italic;font-size:3.4rem;color:var(--paper-2);
+    position:absolute;top:6px;right:16px;line-height:1;
+  }
+  .step h3{font-size:1.25rem;margin-bottom:8px;position:relative}
+  .step p{color:var(--ink-soft);font-size:.95rem;position:relative}
+  .faq{max-width:760px}
+  .faq-item{border-bottom:1px solid var(--line)}
+  .faq-q{
+    width:100%;background:none;border:0;text-align:left;padding:20px 4px;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    font-weight:750;font-size:1.02rem;color:var(--ink);
+  }
+  .faq-q i{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1.5px solid #c9b995;display:grid;place-items:center;font-style:normal;color:var(--brass);transition:transform .3s}
+  .faq-item.open .faq-q i{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .faq-a p{padding:0 4px 20px;color:var(--ink-soft);max-width:62ch}
+
+  .cta-band{
+    background:var(--paper-2);border:1px solid var(--line);border-radius:30px;
+    padding:52px 30px;text-align:center;
+  }
+  .cta-band h2{max-width:20ch;margin:12px auto 14px}
+  .cta-band .lead{margin:0 auto 28px}
+
+  footer{background:var(--deep);color:#c8bfa9;padding:52px 0 40px;margin-top:84px}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+  .foot-brand{font-family:Georgia,serif;font-size:1.35rem;color:#f2ead8}
+  footer p{font-size:.9rem;max-width:44ch;margin-top:8px}
+  .foot-demo{
+    display:inline-block;margin-top:16px;border:1px dashed var(--brass-2);color:#e9dcbd;
+    padding:7px 14px;border-radius:999px;font-size:.8rem;font-weight:700;
+  }
+  .foot-links{display:flex;gap:22px;font-weight:650;font-size:.94rem}
+  .foot-links a:hover{color:#f2ead8}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .hero{padding-top:122px}
+    .hero-grid,.builder-grid{grid-template-columns:1fr}
+    .preview-box{position:static}
+    .nav-links{display:none}
+    .nav-cta{margin-left:auto}
+    section{padding:62px 0}
+    .builder{margin:0 8px;padding:56px 0;border-radius:28px}
+  }
+  @media (max-width:430px){
+    .wrap{padding:0 16px}
+    .brand-text span{display:none}
+    .brand-text strong{font-size:.92rem}
+    .nav{padding:9px 10px 9px 14px;gap:10px}
+    .nav-cta{padding:10px 15px;font-size:.86rem}
+    .chip-a{left:0}
+    .chip-b{right:0}
+    .float-chip{font-size:.76rem;padding:8px 11px}
+    .btn{padding:14px 22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="nav-shell">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top" aria-label="Custom Watches, Groveland, Florida">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text"><strong>Custom Watches</strong><span>Groveland, Florida</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#styles">Styles</a>
+      <a href="#builder">Builder</a>
+      <a href="#ordering">Ordering</a>
+      <a href="#faq">Questions</a>
+    </div>
+    <a class="nav-cta" href="#builder">Build yours</a>
+  </nav>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="demo-pill"><i aria-hidden="true"></i>Concept demo — not the live website</span>
+      <p class="eyebrow">Custom Watches · Groveland, Florida</p>
+      <h1>A watch made around <em>your</em> story.</h1>
+      <p class="lead">Pick a dial, choose a strap, choose your size — then send one simple message to order. Every piece is put together to order, so the watch on your wrist feels like it was always meant for you.</p>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="#builder">Build your watch
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>
+        </a>
+        <a class="btn btn-line" href="#styles">See the styles</a>
+      </div>
+      <div class="hero-notes">
+        <span><b>✓</b> Made to order</span>
+        <span><b>✓</b> Gift-ready options</span>
+        <span><b>✓</b> Order by message</span>
+      </div>
+    </div>
+
+    <div class="watch-stage" aria-hidden="true">
+      <div class="stage-ring"></div>
+      <div class="stage-disc"></div>
+      <svg class="hero-watch" viewBox="0 0 400 560" role="img" aria-label="Illustration of a custom watch with a midnight dial and brown strap">
+        <rect class="strap-fill" x="152" y="6" width="96" height="200" rx="26"/>
+        <rect class="strap-fill" x="152" y="354" width="96" height="200" rx="26"/>
+        <rect x="166" y="18" width="68" height="176" rx="18" fill="none" stroke="rgba(246,235,214,.65)" stroke-width="2.5" stroke-dasharray="7 7"/>
+        <rect x="166" y="366" width="68" height="176" rx="18" fill="none" stroke="rgba(246,235,214,.65)" stroke-width="2.5" stroke-dasharray="7 7"/>
+        <circle cx="200" cy="452" r="6" fill="#2c1c10"/><circle cx="200" cy="486" r="6" fill="#2c1c10"/><circle cx="200" cy="520" r="6" fill="#2c1c10"/>
+        <rect x="330" y="186" width="18" height="28" rx="6" fill="#a97a38"/>
+        <circle cx="200" cy="200" r="142" fill="#a97a38"/>
+        <circle cx="200" cy="200" r="134" fill="#c99a52"/>
+        <g class="bezel-dots" fill="#7c5a22">
+          <circle cx="200" cy="72" r="4"/><circle cx="328" cy="200" r="4"/><circle cx="200" cy="328" r="4"/><circle cx="72" cy="200" r="4"/>
+          <circle cx="291" cy="109" r="3"/><circle cx="291" cy="291" r="3"/><circle cx="109" cy="291" r="3"/><circle cx="109" cy="109" r="3"/>
+        </g>
+        <circle class="dial-fill" cx="200" cy="200" r="122"/>
+        <circle cx="200" cy="200" r="104" fill="none" stroke="rgba(233,220,189,.35)" stroke-width="1.5"/>
+        <g class="ticks" data-ticks="hero" stroke="#e9dcbd"></g>
+        <g fill="#f2ead8" font-family="Georgia,serif" font-size="30" text-anchor="middle">
+          <text x="200" y="118">12</text><text x="290" y="211">3</text>
+          <text x="200" y="306">6</text><text x="110" y="211">9</text>
+        </g>
+        <text x="200" y="156" fill="#c99a52" font-family="Georgia,serif" font-style="italic" font-size="17" text-anchor="middle">custom</text>
+        <g stroke="#f2ead8" stroke-linecap="round">
+          <line x1="200" y1="200" x2="200" y2="138" stroke-width="9" transform="rotate(305 200 200)"/>
+          <line x1="200" y1="200" x2="200" y2="112" stroke-width="6" transform="rotate(52 200 200)"/>
+        </g>
+        <g class="second-hand">
+          <line x1="200" y1="228" x2="200" y2="102" stroke="#c99a52" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="200" cy="222" r="7" fill="#c99a52"/>
+        </g>
+        <circle cx="200" cy="200" r="10" fill="#c99a52"/><circle cx="200" cy="200" r="4.5" fill="#16211d"/>
+        <ellipse class="dial-shine" cx="158" cy="132" rx="86" ry="34" fill="#ffffff" opacity=".18" transform="rotate(-24 158 132)"/>
+      </svg>
+      <div class="float-chip chip-a">Custom dial<small>Your colours, your call</small></div>
+      <div class="float-chip chip-b">Made to order<small>Built after you order</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Custom dials <b>✦</b></span><span>Hand-picked straps <b>✦</b></span><span>Gift-ready <b>✦</b></span><span>Made to order <b>✦</b></span><span>Groveland, Florida <b>✦</b></span>
+  </div>
+</div>
+
+<section id="styles">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">What you can order</p>
+      <h2>Four ways to make it yours</h2>
+      <p class="lead">Start with one piece or combine them. Prices below are friendly starting points — the final price is always confirmed with you before anything is made.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card-icon">
+          <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 5"/><path d="M24 7v3M24 38v3M7 24h3M38 24h3"/></svg>
+        </div>
+        <h3>Custom dial</h3>
+        <p>Choose the dial colour and character — calm and classic, clean and minimal, or bold enough to start a conversation.</p>
+        <div class="price"><strong>from $180</strong><span>starting estimate — final price to confirm</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-icon">
+          <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 4h12v13H18zM18 31h12v13H18z"/><circle cx="24" cy="24" r="8"/><path d="M24 19v5l3.5 2.5"/></svg>
+        </div>
+        <h3>Strap options</h3>
+        <p>Swap the mood in seconds. Warm browns for everyday, black for evenings, tan for weekends — or add a second strap.</p>
+        <div class="price"><strong>from $35</strong><span>starting estimate — final price to confirm</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-icon">
+          <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="18" width="34" height="9"/><path d="M11 27v15h26V27M24 18v24"/><path d="M24 18c-7 0-10-3-10-6.5C14 8 17 6 19.5 7.5 22 9 24 13 24 18zm0 0c7 0 10-3 10-6.5C34 8 31 6 28.5 7.5 26 9 24 13 24 18z"/></svg>
+        </div>
+        <h3>Gift-ready</h3>
+        <p>Ordering for someone else? Add gift-ready presentation so it arrives looking like the occasion it is.</p>
+        <div class="price"><strong>from $25</strong><span>starting estimate — final price to confirm</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-icon">
+          <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 6l12 12L20 40H8V28z"/><path d="M25 11l12 12"/></svg>
+        </div>
+        <h3>Made to order</h3>
+        <p>No warehouse shelf, no mass run. Your combination is put together after you order, exactly as confirmed.</p>
+        <div class="price"><strong>from $220</strong><span>starting estimate — final price to confirm</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="builder" id="builder" aria-label="Watch builder">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">The builder</p>
+      <h2>Design it in under a minute</h2>
+      <p class="lead">Tap your choices and watch the preview change. When it looks right, copy the order message and send it — that is the whole checkout.</p>
+    </div>
+
+    <div class="builder-grid">
+      <div class="preview-box reveal">
+        <svg class="preview-watch" id="previewWatch" viewBox="0 0 400 560" role="img" aria-label="Live preview of your custom watch">
+          <rect class="strap-fill" id="previewStrapTop" x="152" y="6" width="96" height="200" rx="26"/>
+          <rect class="strap-fill" id="previewStrapBottom" x="152" y="354" width="96" height="200" rx="26"/>
+          <rect x="166" y="18" width="68" height="176" rx="18" fill="none" stroke="rgba(246,235,214,.6)" stroke-width="2.5" stroke-dasharray="7 7"/>
+          <rect x="166" y="366" width="68" height="176" rx="18" fill="none" stroke="rgba(246,235,214,.6)" stroke-width="2.5" stroke-dasharray="7 7"/>
+          <circle cx="200" cy="452" r="6" fill="rgba(0,0,0,.45)"/><circle cx="200" cy="486" r="6" fill="rgba(0,0,0,.45)"/><circle cx="200" cy="520" r="6" fill="rgba(0,0,0,.45)"/>
+          <rect x="330" y="186" width="18" height="28" rx="6" fill="#a97a38"/>
+          <circle cx="200" cy="200" r="142" fill="#a97a38"/>
+          <circle cx="200" cy="200" r="134" fill="#c99a52"/>
+          <circle class="dial-fill" id="previewDial" cx="200" cy="200" r="122"/>
+          <circle cx="200" cy="200" r="104" fill="none" stroke="rgba(233,220,189,.35)" stroke-width="1.5"/>
+          <g class="ticks" data-ticks="preview" stroke="#e9dcbd"></g>
+          <g id="previewNumerals" fill="#f2ead8" font-family="Georgia,serif" font-size="30" text-anchor="middle" style="transition:opacity .35s">
+            <text x="200" y="118">12</text><text x="290" y="211">3</text>
+            <text x="200" y="306">6</text><text x="110" y="211">9</text>
+          </g>
+          <text id="previewWord" x="200" y="156" fill="#c99a52" font-family="Georgia,serif" font-style="italic" font-size="17" text-anchor="middle">custom</text>
+          <g stroke="#f2ead8" stroke-linecap="round">
+            <line id="hourHand" x1="200" y1="200" x2="200" y2="138" stroke-width="9" transform="rotate(305 200 200)"/>
+            <line id="minuteHand" x1="200" y1="200" x2="200" y2="112" stroke-width="6" transform="rotate(52 200 200)"/>
+          </g>
+          <g class="second-hand">
+            <line x1="200" y1="228" x2="200" y2="102" stroke="#c99a52" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="200" cy="222" r="7" fill="#c99a52"/>
+          </g>
+          <circle cx="200" cy="200" r="10" fill="#c99a52"/><circle cx="200" cy="200" r="4.5" fill="#16211d"/>
+          <ellipse class="dial-shine" cx="158" cy="132" rx="86" ry="34" fill="#ffffff" opacity=".16" transform="rotate(-24 158 132)"/>
+        </svg>
+        <p class="preview-name" id="previewName">Classic · Midnight</p>
+        <p class="preview-sub" id="previewSub">Brown strap · 40mm</p>
+        <p class="preview-price"><span id="previewPrice">from $215</span><small>starting estimate — final price to confirm</small></p>
+      </div>
+
+      <div class="reveal">
+        <div class="group" data-group="style">
+          <h3><span>01</span>Style</h3>
+          <div class="chips">
+            <button type="button" class="chip" data-value="Classic" data-price="180" aria-pressed="true">Classic</button>
+            <button type="button" class="chip" data-value="Minimal" data-price="170" aria-pressed="false">Minimal</button>
+            <button type="button" class="chip" data-value="Bold" data-price="195" aria-pressed="false">Bold</button>
+            <button type="button" class="chip" data-value="Vintage" data-price="190" aria-pressed="false">Vintage</button>
+          </div>
+        </div>
+
+        <div class="group" data-group="dial">
+          <h3><span>02</span>Dial colour</h3>
+          <div class="chips">
+            <button type="button" class="chip" data-value="Midnight" data-color="#1c2b3a" aria-pressed="true"><span class="swatch" style="background:#1c2b3a"></span>Midnight</button>
+            <button type="button" class="chip" data-value="Cream" data-color="#efe3cb" aria-pressed="false"><span class="swatch" style="background:#efe3cb"></span>Cream</button>
+            <button type="button" class="chip" data-value="Forest" data-color="#24443a" aria-pressed="false"><span class="swatch" style="background:#24443a"></span>Forest</button>
+            <button type="button" class="chip" data-value="Burgundy" data-color="#5c2230" aria-pressed="false"><span class="swatch" style="background:#5c2230"></span>Burgundy</button>
+            <button type="button" class="chip" data-value="Charcoal" data-color="#2b2f31" aria-pressed="false"><span class="swatch" style="background:#2b2f31"></span>Charcoal</button>
+          </div>
+        </div>
+
+        <div class="group" data-group="strap">
+          <h3><span>03</span>Strap</h3>
+          <div class="chips">
+            <button type="button" class="chip" data-value="Brown" data-color="#7a4b2a" data-price="35" aria-pressed="true"><span class="swatch" style="background:#7a4b2a"></span>Brown</button>
+            <button type="button" class="chip" data-value="Black" data-color="#232323" data-price="35" aria-pressed="false"><span class="swatch" style="background:#232323"></span>Black</button>
+            <button type="button" class="chip" data-value="Tan" data-color="#c08b52" data-price="35" aria-pressed="false"><span class="swatch" style="background:#c08b52"></span>Tan</button>
+            <button type="button" class="chip" data-value="Olive" data-color="#5a6248" data-price="40" aria-pressed="false"><span class="swatch" style="background:#5a6248"></span>Olive</button>
+          </div>
+        </div>
+
+        <div class="group" data-group="size">
+          <h3><span>04</span>Case size</h3>
+          <div class="chips">
+            <button type="button" class="chip" data-value="36mm" data-scale="0.92" aria-pressed="false">36mm · classic fit</button>
+            <button type="button" class="chip" data-value="40mm" data-scale="1" aria-pressed="true">40mm · everyday</button>
+            <button type="button" class="chip" data-value="42mm" data-scale="1.07" aria-pressed="false">42mm · statement</button>
+          </div>
+        </div>
+
+        <div class="group" data-group="extras">
+          <h3><span>05</span>Extras <span style="font-family:inherit;font-style:normal;color:#c8bfa9;font-size:.85rem">(tap any that apply)</span></h3>
+          <div class="chips">
+            <button type="button" class="chip" data-value="Gift-ready presentation" data-price="25" aria-pressed="false">Gift-ready presentation</button>
+            <button type="button" class="chip" data-value="Second strap" data-price="35" aria-pressed="false">Second strap</button>
+          </div>
+        </div>
+
+        <div class="order-box">
+          <h3>Your order message</h3>
+          <div class="order-text" id="orderText" aria-live="polite"></div>
+          <div class="copy-row">
+            <button type="button" class="btn btn-brass" id="copyBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="copyLabel">Copy order message</span>
+            </button>
+            <p class="copy-note">Then paste it into a message to order. Nothing is sent from this page.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ordering">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">How ordering works</p>
+      <h2>Three steps, no fuss</h2>
+      <p class="lead">Ordering happens by message, the way it always has — this page just makes your first message say everything clearly.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <h3>Build it here</h3>
+        <p>Use the builder above to settle your style, dial, strap and size. Change your mind as many times as you like.</p>
+      </article>
+      <article class="step reveal">
+        <h3>Send the message</h3>
+        <p>Copy the ready-made order message and send it over. Your final price and timeline are confirmed with you first.</p>
+      </article>
+      <article class="step reveal">
+        <h3>Wear it your way</h3>
+        <p>Your watch is made to order from the confirmed details — then it is yours, ready for every day or the big day.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:10px">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Good questions</p>
+      <h2>Before you order</h2>
+    </div>
+    <div class="faq reveal">
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">How do I place an order?<i aria-hidden="true">+</i></button>
+        <div class="faq-a"><p>Build your watch above, copy the order message, and send it by message. That starts the conversation — your details, final price and timeline are confirmed with you before anything is made.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Are the prices on this page final?<i aria-hidden="true">+</i></button>
+        <div class="faq-a"><p>They are starting estimates to help you plan. Your exact price depends on your final combination and is confirmed with you before you commit to anything.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Can I change my choices after sending?<i aria-hidden="true">+</i></button>
+        <div class="faq-a"><p>Yes — mention any change in your message thread before your watch is made. Nothing is final until the details are confirmed with you.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Is this a good gift?<i aria-hidden="true">+</i></button>
+        <div class="faq-a"><p>A made-to-order watch is a gift with a story: you chose every detail for them. Add the gift-ready presentation in the builder so it arrives occasion-ready.</p></div>
+      </div>
+    </div>
+
+    <div class="cta-band reveal" style="margin-top:64px">
+      <p class="eyebrow" style="justify-content:center">Ready when you are</p>
+      <h2>Your wrist, your rules.</h2>
+      <p class="lead">Sixty seconds in the builder and your order message writes itself.</p>
+      <a class="btn btn-dark" href="#builder">Start building</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-brand">Custom Watches · Groveland, Florida</p>
+      <p>Made-to-order watches with custom dials and hand-picked straps, ordered by message.</p>
+      <span class="foot-demo">Concept demo — not the live website</span>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#styles">Styles</a>
+      <a href="#builder">Builder</a>
+      <a href="#ordering">Ordering</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* dial tick marks */
+  document.querySelectorAll("[data-ticks]").forEach(function(group){
+    var ns = "http://www.w3.org/2000/svg";
+    for (var i = 0; i < 60; i++){
+      var major = i % 5 === 0;
+      var line = document.createElementNS(ns, "line");
+      line.setAttribute("x1", "200");
+      line.setAttribute("y1", major ? "88" : "94");
+      line.setAttribute("x2", "200");
+      line.setAttribute("y2", "102");
+      line.setAttribute("stroke-width", major ? "4" : "1.6");
+      line.setAttribute("stroke-linecap", "round");
+      line.setAttribute("transform", "rotate(" + (i * 6) + " 200 200)");
+      group.appendChild(line);
+    }
+  });
+
+  /* seamless marquee loop */
+  var track = document.getElementById("marqueeTrack");
+  track.innerHTML += track.innerHTML;
+
+  /* builder state */
+  var state = {
+    style:{value:"Classic", price:180},
+    dial:{value:"Midnight", color:"#1c2b3a"},
+    strap:{value:"Brown", color:"#7a4b2a", price:35},
+    size:{value:"40mm", scale:1},
+    extras:{}
+  };
+
+  var previewWatch = document.getElementById("previewWatch");
+  var previewDial = document.getElementById("previewDial");
+  var previewName = document.getElementById("previewName");
+  var previewSub = document.getElementById("previewSub");
+  var previewPrice = document.getElementById("previewPrice");
+  var previewNumerals = document.getElementById("previewNumerals");
+  var previewWord = document.getElementById("previewWord");
+  var hourHand = document.getElementById("hourHand");
+  var minuteHand = document.getElementById("minuteHand");
+  var orderText = document.getElementById("orderText");
+
+  function total(){
+    var sum = state.style.price + state.strap.price;
+    Object.keys(state.extras).forEach(function(k){ sum += state.extras[k]; });
+    return sum;
+  }
+
+  function render(){
+    previewDial.style.fill = state.dial.color;
+    document.getElementById("previewStrapTop").style.fill = state.strap.color;
+    document.getElementById("previewStrapBottom").style.fill = state.strap.color;
+    previewWatch.style.transform = "scale(" + state.size.scale + ")";
+
+    var light = state.dial.value === "Cream";
+    previewNumerals.setAttribute("fill", light ? "#3a2f1c" : "#f2ead8");
+    hourHand.setAttribute("stroke", light ? "#3a2f1c" : "#f2ead8");
+    minuteHand.setAttribute("stroke", light ? "#3a2f1c" : "#f2ead8");
+
+    var minimal = state.style.value === "Minimal";
+    var bold = state.style.value === "Bold";
+    previewNumerals.style.opacity = minimal ? "0" : "1";
+    previewWord.textContent = state.style.value === "Vintage" ? "heritage" : "custom";
+    hourHand.setAttribute("stroke-width", bold ? "13" : "9");
+    minuteHand.setAttribute("stroke-width", bold ? "9" : "6");
+
+    previewName.textContent = state.style.value + " · " + state.dial.value;
+    previewSub.textContent = state.strap.value + " strap · " + state.size.value;
+    previewPrice.textContent = "from $" + total();
+
+    var extras = Object.keys(state.extras);
+    orderText.textContent =
+      "Hi! I would like to order a custom watch.\n" +
+      "Style: " + state.style.value + "\n" +
+      "Dial: " + state.dial.value + "\n" +
+      "Strap: " + state.strap.value + "\n" +
+      "Size: " + state.size.value + "\n" +
+      "Extras: " + (extras.length ? extras.join(", ") : "None") + "\n" +
+      "Estimated starting price: $" + total() + " (final price to confirm)\n" +
+      "Please let me know the next steps. Thank you!";
+  }
+
+  document.querySelectorAll(".group").forEach(function(group){
+    var key = group.getAttribute("data-group");
+    group.querySelectorAll(".chip").forEach(function(chip){
+      chip.addEventListener("click", function(){
+        var value = chip.getAttribute("data-value");
+        if (key === "extras"){
+          var on = chip.getAttribute("aria-pressed") === "true";
+          chip.setAttribute("aria-pressed", String(!on));
+          if (on){ delete state.extras[value]; }
+          else { state.extras[value] = Number(chip.getAttribute("data-price") || 0); }
+        } else {
+          group.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
+          chip.setAttribute("aria-pressed", "true");
+          if (key === "style") state.style = {value:value, price:Number(chip.getAttribute("data-price"))};
+          if (key === "dial") state.dial = {value:value, color:chip.getAttribute("data-color")};
+          if (key === "strap") state.strap = {value:value, color:chip.getAttribute("data-color"), price:Number(chip.getAttribute("data-price"))};
+          if (key === "size") state.size = {value:value, scale:Number(chip.getAttribute("data-scale"))};
+        }
+        render();
+      });
+    });
+  });
+  render();
+
+  /* copy order message */
+  var copyBtn = document.getElementById("copyBtn");
+  var copyLabel = document.getElementById("copyLabel");
+  copyBtn.addEventListener("click", function(){
+    var text = orderText.textContent;
+    function done(){
+      copyLabel.textContent = "Copied — ready to paste";
+      setTimeout(function(){ copyLabel.textContent = "Copy order message"; }, 2600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var range = document.createRange();
+      range.selectNodeContents(orderText);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      try { document.execCommand("copy"); } catch (e) {}
+      sel.removeAllRanges();
+      done();
+    }
+  });
+
+  /* faq accordion */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var btn = item.querySelector(".faq-q");
+    var panel = item.querySelector(".faq-a");
+    btn.addEventListener("click", function(){
+      var open = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+      panel.style.maxHeight = open ? panel.scrollHeight + "px" : "0px";
+    });
+  });
+
+  /* scroll reveal */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>
