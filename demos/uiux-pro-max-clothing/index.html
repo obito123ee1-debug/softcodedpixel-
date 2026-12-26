@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOIR ATELIER — Premium Clothing</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1C1917;--secondary:#44403C;--accent:#A16207;--bg:#FAFAF9;--fg:#0C0A09;--card:#fff;--muted:#475569;--border:#D6D3D1}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:Montserrat,sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden}
+h1,h2,h3,.serif{font-family:Cormorant,serif}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(94%,1100px);display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-radius:999px;background:rgba(250,250,249,.55);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 40px rgba(28,25,23,.14)}
+.logo{font-family:Cormorant,serif;font-size:24px;font-weight:700;letter-spacing:3px}
+nav a{color:var(--fg);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 10px}
+.bagbtn{background:var(--primary);color:#fff;border:0;padding:10px 18px;border-radius:999px;cursor:pointer;font-family:Montserrat;font-size:12px;letter-spacing:1px;transition:.25s}
+.bagbtn:hover{background:var(--accent)}
+.hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;color:#fff}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 14s ease-in-out infinite alternate}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,9,.15),rgba(12,10,9,.72))}
+.hero-in{position:relative;z-index:2;padding:0 6vw 9vh;max-width:900px}
+.eyebrow{letter-spacing:5px;font-size:11px;text-transform:uppercase;color:#E7C873}
+.hero h1{font-size:clamp(56px,11vw,124px);line-height:.92;font-weight:600;margin:14px 0}
+.hero p{max-width:520px;line-height:1.7;font-weight:300}
+.cta{display:inline-block;margin-top:26px;background:rgba(255,255,255,.16);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.55);color:#fff;padding:15px 30px;border-radius:999px;text-decoration:none;letter-spacing:2px;font-size:12px;text-transform:uppercase;transition:.3s}
+.cta:hover{background:var(--accent);border-color:var(--accent)}
+.marquee{background:var(--primary);color:#E7C873;overflow:hidden;padding:14px 0;letter-spacing:4px;font-size:12px;text-transform:uppercase;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:90px 6vw;max-width:1280px;margin:auto}
+.sec-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.sec-head h2{font-size:clamp(38px,6vw,64px);font-weight:600}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.look{display:flex;gap:16px;overflow-x:auto;padding:10px 2px 24px;scroll-snap-type:x mandatory}
+.look figure{flex:0 0 min(72vw,330px);scroll-snap-align:center;border-radius:24px;overflow:hidden;position:relative;transition:.4s}
+.look figure:hover{transform:translateY(-8px)}
+.look img{width:100%;height:460px;object-fit:cover;display:block}
+.look figcaption{position:absolute;left:14px;bottom:14px;background:rgba(250,250,249,.5);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.65);padding:9px 16px;border-radius:999px;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:26px;overflow:hidden;transition:.35s}
+.card:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(28,25,23,.16)}
+.card img{width:100%;height:320px;object-fit:cover;display:block}
+.card .in{padding:18px}
+.card h3{font-size:26px}
+.price{color:var(--accent);font-weight:700;margin:6px 0 12px}
+.sizes{display:flex;gap:7px;margin-bottom:14px}
+.sizes button{min-width:44px;min-height:44px;border:1px solid var(--border);background:#fff;border-radius:12px;cursor:pointer;font-family:Montserrat;transition:.2s}
+.sizes button.sel{background:var(--primary);color:#fff;border-color:var(--primary)}
+.add{width:100%;padding:14px;border:0;border-radius:999px;background:var(--primary);color:#fff;cursor:pointer;letter-spacing:2px;text-transform:uppercase;font-size:11px;font-family:Montserrat;transition:.25s}
+.add:hover{background:var(--accent)}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.story img{width:100%;height:560px;object-fit:cover;border-radius:30px}
+.story h2{font-size:clamp(38px,5vw,58px);margin-bottom:16px}
+.story p{line-height:1.85;color:var(--muted);margin-bottom:14px}
+.stats{display:flex;gap:34px;margin-top:24px}.stats b{font-family:Cormorant,serif;font-size:38px;display:block;color:var(--accent)}
+.stats span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+footer{background:var(--primary);color:#fff;text-align:center;padding:70px 6vw}
+footer .serif{font-size:44px;letter-spacing:4px}
+footer p{color:#D6D3D1;font-weight:300;margin-top:12px;line-height:1.8}
+.drawer{position:fixed;inset:0;background:rgba(12,10,9,.5);backdrop-filter:blur(6px);z-index:80;display:none}
+.drawer.open{display:block}
+.panel{position:absolute;right:0;top:0;height:100%;width:min(92vw,420px);background:rgba(250,250,249,.88);backdrop-filter:blur(22px);padding:28px;overflow:auto;animation:slide .35s ease}
+@keyframes slide{from{transform:translateX(60px);opacity:0}}
+.panel h2{font-size:36px;margin-bottom:18px}
+.item{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border);font-size:14px}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin:20px 0}
+.checkout{width:100%;padding:16px;border:0;border-radius:999px;background:var(--accent);color:#fff;cursor:pointer;letter-spacing:2px;text-transform:uppercase;font-family:Montserrat}
+.close{float:right;background:none;border:0;font-size:26px;cursor:pointer}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--primary);color:#fff;padding:14px 26px;border-radius:999px;z-index:90;transition:.4s;font-size:13px}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:760px){nav a{display:none}.story{grid-template-columns:1fr}.story img{height:380px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav><div class="logo">NOIR ATELIER</div><div><a href="#lookbook">Lookbook</a><a href="#shop">Shop</a><a href="#story">Story</a></div><button class="bagbtn" onclick="openBag()">Bag · <span id="count">0</span></button></nav>
+
+<header class="hero"><img class="bg" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&q=85" alt="Premium fashion editorial">
+<div class="hero-in"><div class="eyebrow">Autumn Collection · 2026</div><h1>Wear the<br>quiet luxury.</h1>
+<p>Tailored silhouettes, honest fabrics and pieces made to be kept — not replaced every season.</p>
+<a class="cta" href="#shop">Shop the collection</a></div></header>
+
+<div class="marquee"><div>Free shipping over $150 &nbsp;·&nbsp; Natural fabrics &nbsp;·&nbsp; Small-batch tailoring &nbsp;·&nbsp; 30-day returns &nbsp;·&nbsp; Free shipping over $150 &nbsp;·&nbsp; Natural fabrics &nbsp;·&nbsp; Small-batch tailoring &nbsp;·&nbsp; 30-day returns &nbsp;·&nbsp;</div></div>
+
+<section id="lookbook" class="reveal"><div class="sec-head"><div><div class="eyebrow" style="color:var(--accent)">01 — Lookbook</div><h2>The runway edit</h2></div><p style="color:var(--muted)">Swipe through the season.</p></div>
+<div class="look" id="look"></div></section>
+
+<section id="shop" class="reveal"><div class="sec-head"><div><div class="eyebrow" style="color:var(--accent)">02 — Shop</div><h2>Shop the collection</h2></div><p style="color:var(--muted)">Pick a size, add to bag.</p></div>
+<div class="grid" id="grid"></div></section>
+
+<section id="story" class="story reveal"><img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1200&q=85" alt="Inside the atelier store">
+<div><div class="eyebrow" style="color:var(--accent)">03 — Our story</div><h2>Made slowly,<br>worn for years.</h2>
+<p>Every Noir Atelier piece starts as a sketch in our studio, is cut in small batches, and finished by hand. No logos shouting. No seasons chasing you.</p>
+<p>We publish the fabric, the maker and the true cost of every garment — because luxury should be honest.</p>
+<div class="stats"><div><b>12k+</b><span>Customers</span></div><div><b>98%</b><span>Natural fabric</span></div><div><b>4.9</b><span>Rating</span></div></div></div></section>
+
+<footer><div class="serif">NOIR ATELIER</div><p>Premium clothing, made to keep.<br><br>Made by softcodedpixel</p></footer>
+
+<div class="drawer" id="drawer"><div class="panel"><button class="close" onclick="closeBag()">×</button><h2>Your bag</h2><div id="items"></div>
+<div class="total"><span>Total</span><span id="total">$0</span></div>
+<button class="checkout" onclick="checkout()">Place order</button><p id="confirm" style="margin-top:16px;line-height:1.7;color:var(--muted)"></p></div></div>
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+const U=id=>`https://images.unsplash.com/${id}?w=900&q=85`;
+const looks=[["photo-1509631179647-0177331693ae","Look 01 · Scarlet"],["photo-1496747611176-843222e1e57c","Look 02 · Ivory"],["photo-1487222477894-8943e31ef7b2","Look 03 · Minimal"],["photo-1445205170230-053b83016050","Look 04 · Tailored"],["photo-1434389677669-e08b4cac3105","Look 05 · Layers"]];
+document.getElementById('look').innerHTML=looks.map(l=>`<figure><img loading="lazy" src="${U(l[0])}" alt="${l[1]}"><figcaption>${l[1]}</figcaption></figure>`).join('');
+const products=[
+["Ivory Tailored Dress",164,"photo-1594633312681-425c7b97ccd1"],
+["Essential White Tee",48,"photo-1521572163474-6864f9cf17ab"],
+["Slim Indigo Denim",96,"photo-1542272604-787c3835535d"],
+["Atelier Leather Bag",189,"photo-1553062407-98eeb64c6a62"],
+["Scarlet Evening Dress",210,"photo-1509631179647-0177331693ae"],
+["Studio Shirt Edit",84,"photo-1489987707025-afc232f7ea0f"]];
+let bag=[];
+document.getElementById('grid').innerHTML=products.map((p,i)=>`<article class="card"><img loading="lazy" src="${U(p[2])}" alt="${p[0]}"><div class="in"><h3>${p[0]}</h3><div class="price">$${p[1]}</div>
+<div class="sizes">${["XS","S","M","L","XL"].map(s=>`<button onclick="pick(this)" class="${s=='M'?'sel':''}">${s}</button>`).join('')}</div>
+<button class="add" onclick="add(${i},this)">Add to bag</button></div></article>`).join('');
+function pick(b){[...b.parentNode.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel')}
+function add(i,btn){const size=btn.parentNode.querySelector('.sel').textContent;bag.push({name:products[i][0],price:products[i][1],size});
+document.getElementById('count').textContent=bag.length;const t=document.getElementById('toast');t.textContent=products[i][0]+' ('+size+') added to bag';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function openBag(){render();document.getElementById('drawer').classList.add('open')}
+function closeBag(){document.getElementById('drawer').classList.remove('open')}
+function render(){document.getElementById('items').innerHTML=bag.length?bag.map(b=>`<div class="item"><span>${b.name} · ${b.size}</span><b>$${b.price}</b></div>`).join(''):'<p style="color:var(--muted)">Your bag is empty.</p>';
+document.getElementById('total').textContent='$'+bag.reduce((a,b)=>a+b.price,0)}
+function checkout(){if(!bag.length)return;document.getElementById('confirm').textContent='Order confirmed. Thank you — a confirmation will be sent to your email, and your pieces ship within 48 hours.';bag=[];document.getElementById('count').textContent=0;render()}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script></body></html>
