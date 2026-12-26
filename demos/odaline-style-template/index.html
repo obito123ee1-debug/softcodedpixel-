@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier Nova — Clothing Collection Concept</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#f4efe8;color:#1c1712;overflow-x:hidden}
+header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;padding:18px 5vw;z-index:9;mix-blend-mode:difference;color:#fff;font-family:Arial;letter-spacing:.18em;font-size:12px}
+.hero{min-height:100svh;padding:12vh 5vw 4vh;background:radial-gradient(circle at 80% 20%,#d9c3a5,transparent 40%),#efe7db}
+.kicker{font-family:Arial;letter-spacing:.3em;font-size:11px}.hero h1{font-size:clamp(52px,11vw,130px);line-height:.9;margin:.15em 0;font-weight:400}.hero h1 em{color:#9a5b33}
+.queue{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 0;cursor:grab;scrollbar-width:none}.queue::-webkit-scrollbar{display:none}
+.look{flex:0 0 min(72vw,340px);scroll-snap-align:center;transition:.45s;filter:blur(2px) saturate(.7);transform:scale(.92);opacity:.65}
+.look.active{filter:none;transform:scale(1);opacity:1}
+.look img{width:100%;height:480px;object-fit:cover;border-radius:160px 160px 18px 18px}
+.look figcaption{display:flex;justify-content:space-between;font-family:Arial;padding:12px 4px}
+.rail{display:flex;gap:10px;overflow:hidden;white-space:nowrap;font-family:Arial;letter-spacing:.2em;font-size:12px;border-block:1px solid #1c1712;padding:12px 0}
+.rail div{animation:move 18s linear infinite}@keyframes move{to{transform:translateX(-50%)}}
+section{padding:80px 5vw}h2{font-size:clamp(36px,7vw,72px);font-weight:400;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px #0001}.card img{width:100%;height:300px;object-fit:cover}
+.card div{padding:16px}.price{font-family:Arial;font-weight:700}.sizes button,.add{border:1px solid #1c1712;background:transparent;border-radius:999px;padding:7px 12px;margin:3px;cursor:pointer}
+.sizes button.sel{background:#1c1712;color:#fff}.add{background:#9a5b33;color:#fff;border:0;width:100%;padding:12px;margin-top:10px}
+.reveal{opacity:0;transform:translateY(35px);transition:.8s}.reveal.in{opacity:1;transform:none}
+#cartBtn{position:fixed;right:18px;bottom:18px;z-index:10;background:#1c1712;color:#fff;border:0;border-radius:999px;padding:15px 20px;font-family:Arial}
+dialog{border:0;border-radius:22px;max-width:min(92vw,480px);width:100%}dialog::backdrop{background:#0008}
+footer{padding:60px 5vw;background:#1c1712;color:#f4efe8;text-align:center}
+</style></head><body>
+<header><span>ATELIER NOVA</span><span>NEW SEASON</span></header>
+<main class="hero"><p class="kicker">CLOTHING · CONCEPT COLLECTION</p><h1>Wear the<br><em>main character.</em></h1>
+<p>Drag through the lookbook. Each look steps forward — tap a piece, choose your size, add it to your bag.</p>
+<div class="queue" id="queue"></div>
+<div class="rail"><div>KNITWEAR ✦ TAILORING ✦ DENIM ✦ OCCASION ✦ KNITWEAR ✦ TAILORING ✦ DENIM ✦ OCCASION ✦&nbsp;</div></div></main>
+<section class="reveal"><h2>Shop the collection</h2><div class="grid" id="grid"></div></section>
+<section class="reveal"><h2>Lookbook</h2><div class="grid" id="lookbook"></div></section>
+<footer><h2>Your label could look like this.</h2><p>Concept demo · Made by softcodedpixel</p></footer>
+<button id="cartBtn">Bag · <span id="count">0</span></button>
+<dialog id="cart"><h3>Your bag</h3><div id="items">Your bag is empty.</div><p><b>Total: $<span id="total">0</span></b></p><button class="add" onclick="order()">Place order</button><button class="add" onclick="cart.close()">Keep shopping</button><p id="done"></p></dialog>
+<script>
+const looks=[["Look 01 · Camel Coat",128],["Look 02 · Ivory Knit",86],["Look 03 · Denim Set",112],["Look 04 · Satin Dress",148],["Look 05 · Tailored Blazer",164],["Look 06 · Soft Cardigan",74]];
+const products=[["Camel Wool Coat",128],["Ivory Chunky Knit",86],["Straight Denim Set",112],["Satin Slip Dress",148],["Tailored Blazer",164],["Cloud Cardigan",74],["Pleated Wide Trouser",92],["Ribbed Midi Dress",118]];
+const img=(s,w=700,h=900)=>`https://picsum.photos/seed/nova${s}/${w}/${h}`;
+queue.innerHTML=looks.map((l,i)=>`<figure class="look${i==0?' active':''}"><img src="${img(i)}" alt="${l[0]}"><figcaption><span>${l[0]}</span><b>from $${l[1]}</b></figcaption></figure>`).join('');
+grid.innerHTML=products.map((p,i)=>`<article class="card"><img src="${img(20+i,600,750)}" alt="${p[0]}"><div><h3>${p[0]}</h3><p class="price">$${p[1]}</p><div class="sizes">${['XS','S','M','L','XL'].map(s=>`<button onclick="pick(this)">${s}</button>`).join('')}</div><button class="add" onclick="add('${p[0]}',${p[1]},this)">Add to bag</button></div></article>`).join('');
+lookbook.innerHTML=looks.map((l,i)=>`<article class="card"><img src="${img(40+i,600,750)}" alt="${l[0]}"><div><h3>${l[0]}</h3><p>Styled for the season. Sizes XS–XL.</p></div></article>`).join('');
+function pick(b){[...b.parentNode.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel')}
+let bag=[];function add(name,price,btn){const size=btn.parentNode.querySelector('.sel')?.textContent||'M';bag.push({name,price,size});count.textContent=bag.length;render()}
+function render(){items.innerHTML=bag.length?bag.map(x=>`<p>${x.name} · Size ${x.size} · $${x.price}</p>`).join(''):'Your bag is empty.';total.textContent=bag.reduce((a,x)=>a+x.price,0)}
+cartBtn.onclick=()=>{render();cart.showModal()};function order(){done.textContent=bag.length?'Order confirmed ✓ We will message you to arrange delivery.':'Add a piece first.';if(bag.length){bag=[];count.textContent=0}}
+queue.addEventListener('scroll',()=>{const c=queue.scrollLeft+queue.clientWidth/2;document.querySelectorAll('.look').forEach(el=>el.classList.toggle('active',Math.abs(el.offsetLeft+el.clientWidth/2-c)<el.clientWidth/2))});
+let down,x,sl;queue.onpointerdown=e=>{down=1;x=e.clientX;sl=queue.scrollLeft};addEventListener('pointermove',e=>{if(down)queue.scrollLeft=sl-(e.clientX-x)});addEventListener('pointerup',()=>down=0);
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script></body></html>
