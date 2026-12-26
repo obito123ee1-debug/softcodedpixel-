@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chicago, Illinois Balloons and Rentals — Concept Demo</title>
+<meta name="description" content="Labelled concept demo. Balloons, flower walls and marquee rentals in Chicago, Illinois.">
+<style>
+:root{
+  --ink:#2b2118; --soft:#5b4a3d; --muted:#7a6656;
+  --accent:#b3543f; --accent2:#e88ca0; --accent3:#f2c14e;
+  --bg:#fff6ee; --glass:rgba(255,255,255,.58); --line:rgba(255,255,255,.85);
+  --blob1:#ffd9c7; --blob2:#f6c9d8; --blob3:#ffe9b8;
+}
+body[data-flavour="sky"]{
+  --accent:#2f6f9f; --accent2:#7fc4e8; --accent3:#b8e0d2;
+  --bg:#eef7fb; --blob1:#c7e6f6; --blob2:#d8ecff; --blob3:#cdeedd;
+}
+body[data-flavour="gold"]{
+  --accent:#9a6b1f; --accent2:#e5b95c; --accent3:#c97b4a;
+  --bg:#fdf6e3; --blob1:#f7e3ae; --blob2:#f3d9b8; --blob3:#eec9a8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--bg);overflow-x:hidden;transition:background .6s}
+.blob{position:fixed;border-radius:50%;filter:blur(50px);opacity:.55;z-index:0;animation:drift 14s ease-in-out infinite alternate;pointer-events:none;transition:background .6s}
+.b1{width:340px;height:340px;background:var(--blob1);top:-90px;left:-90px}
+.b2{width:300px;height:300px;background:var(--blob2);top:42%;right:-120px;animation-delay:-5s}
+.b3{width:260px;height:260px;background:var(--blob3);bottom:-80px;left:18%}
+@keyframes drift{to{transform:translate(38px,30px) scale(1.12)}}
+.wrap{position:relative;z-index:1;max-width:1060px;margin:auto;padding:18px 18px 70px}
+.glass{background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--line);box-shadow:0 18px 45px rgba(120,70,40,.14);border-radius:28px}
+.label{display:inline-block;background:var(--ink);color:#ffe9d6;padding:8px 14px;border-radius:999px;font:700 12px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.hero{padding:22px;margin-top:14px;display:grid;gap:20px}
+h1{font-size:clamp(38px,9vw,72px);line-height:.98;margin:14px 0;font-weight:500}
+h1 em{color:var(--accent)}
+.lede{font:400 17px/1.65 system-ui,sans-serif;color:var(--soft);max-width:620px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.pill{font:600 13px system-ui,sans-serif;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(180,140,110,.25)}
+.art{border-radius:22px;overflow:hidden;min-height:340px;display:grid;place-items:center;background:linear-gradient(150deg,var(--blob1),var(--blob2) 55%,var(--blob3));transition:background .6s}
+.art svg{width:100%;height:auto;display:block;animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+.marquee{overflow:hidden;white-space:nowrap;padding:14px 0;font:700 13px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.marquee span{display:inline-block;animation:scroll 22s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+h2{font-size:clamp(30px,7vw,46px);font-weight:500;margin:44px 0 8px}
+.sub{font:400 15px/1.6 system-ui,sans-serif;color:var(--soft);max-width:640px}
+.flavours{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.flavour{border:1px solid rgba(180,140,110,.35);background:rgba(255,255,255,.72);color:var(--ink);padding:11px 18px;border-radius:999px;font:700 14px system-ui,sans-serif;cursor:pointer;min-height:44px}
+.flavour[aria-pressed="true"]{background:var(--ink);color:#ffe9d6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;margin-top:18px}
+.card{overflow:hidden;border-radius:24px;background:rgba(255,255,255,.72);border:1px solid rgba(180,140,110,.22);box-shadow:0 12px 30px rgba(120,70,40,.10)}
+.card .panel{height:170px;display:grid;place-items:center}
+.card .panel svg{width:72%;height:auto}
+.p-a{background:linear-gradient(140deg,#ffd9c7,#f6c9d8)}
+.p-b{background:linear-gradient(140deg,#f6c9d8,#e8d7f2)}
+.p-c{background:linear-gradient(140deg,#ffe9b8,#ffd9c7)}
+.p-d{background:linear-gradient(140deg,#cdeedd,#c7e6f6)}
+.p-e{background:linear-gradient(140deg,#fde8ef,#ffe9b8)}
+.p-f{background:linear-gradient(140deg,#e5b95c,#f6c9d8)}
+.card .in{padding:16px}
+.card h3{margin:0 0 6px;font-size:21px;font-weight:500}
+.card p{font:400 14px/1.55 system-ui,sans-serif;color:var(--soft);margin:0}
+.occasions{padding:22px;margin-top:22px}
+.occasions ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.occasions li{font:400 15px/1.55 system-ui,sans-serif;color:var(--soft);padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.62)}
+.occasions li strong{color:var(--ink);font-family:Georgia,serif;font-size:17px}
+.reveal{animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+footer{text-align:center;padding:34px 10px 6px;font:600 13px system-ui,sans-serif;color:var(--muted)}
+@media(min-width:760px){
+  .hero{grid-template-columns:1.05fr .95fr;align-items:center}
+  .occasions ul{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body data-flavour="blush">
+<div class="blob b1" aria-hidden="true"></div>
+<div class="blob b2" aria-hidden="true"></div>
+<div class="blob b3" aria-hidden="true"></div>
+<main class="wrap">
+  <section class="hero glass">
+    <div>
+      <span class="label">Concept demo</span>
+      <h1>Chicago parties with <em>the wow built in.</em></h1>
+      <p class="lede">Balloons, flower walls and marquee rentals for birthdays and baby showers across Chicago, Illinois, with service into nearby Wisconsin and Indiana, in English and Spanish.</p>
+      <div class="pills">
+        <span class="pill">Chicago, Illinois</span>
+        <span class="pill">Balloons</span>
+        <span class="pill">Flower walls</span>
+        <span class="pill">Marquee letters and numbers</span>
+        <span class="pill">English and Spanish</span>
+      </div>
+      <p class="sub">A labelled concept demo showing colour, shape and setup ideas only.</p>
+      <div class="flavours" role="group" aria-label="Colour flavour">
+        <button type="button" class="flavour" data-set="blush" aria-pressed="true">Blush</button>
+        <button type="button" class="flavour" data-set="sky" aria-pressed="false">Sky</button>
+        <button type="button" class="flavour" data-set="gold" aria-pressed="false">Gold</button>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 340" role="presentation">
+        <path d="M70 320 V170 a130 130 0 0 1 260 0 V320" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="26"/>
+        <circle cx="92" cy="150" r="34" fill="#e88ca0"/>
+        <circle cx="122" cy="104" r="28" fill="#f2c14e"/>
+        <circle cx="176" cy="70" r="32" fill="#f6a58c"/>
+        <circle cx="238" cy="66" r="27" fill="#e88ca0"/>
+        <circle cx="292" cy="102" r="31" fill="#f2c14e"/>
+        <circle cx="316" cy="156" r="29" fill="#f6a58c"/>
+        <circle cx="80" cy="206" r="24" fill="#f2c14e"/>
+        <circle cx="326" cy="214" r="23" fill="#e88ca0"/>
+        <circle cx="200" cy="196" r="44" fill="#ffffff" fill-opacity=".55"/>
+        <circle cx="186" cy="182" r="7" fill="#f2c14e"/>
+        <circle cx="214" cy="182" r="7" fill="#f2c14e"/>
+        <circle cx="186" cy="212" r="7" fill="#e88ca0"/>
+        <circle cx="214" cy="212" r="7" fill="#e88ca0"/>
+        <circle cx="200" cy="197" r="7" fill="#b3543f"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><span>Balloons • Flower walls • Marquees • Chicago, Illinois • Birthdays • Baby showers &nbsp;•&nbsp; Balloons • Flower walls • Marquees • Chicago, Illinois • Birthdays • Baby showers &nbsp;•&nbsp;</span></div>
+
+  <h2 class="reveal">Loved setups, shown in colour and shape</h2>
+  <p class="sub reveal">Six rental ideas, drawn as simple shapes so the palette and silhouette stay centre stage.</p>
+
+  <section class="grid">
+    <article class="card reveal">
+      <div class="panel p-a" aria-hidden="true"><svg viewBox="0 0 200 130"><path d="M35 120 V70 a65 65 0 0 1 130 0 V120" fill="none" stroke="#fff" stroke-width="16"/><circle cx="42" cy="62" r="17" fill="#e88ca0"/><circle cx="78" cy="30" r="15" fill="#f2c14e"/><circle cx="122" cy="28" r="16" fill="#f6a58c"/><circle cx="160" cy="60" r="15" fill="#e88ca0"/></svg></div>
+      <div class="in"><h3>Balloon and Backdrop Setup</h3><p>Organic garland framing an arched backdrop — the full celebration moment, installed on site.</p></div>
+    </article>
+    <article class="card reveal">
+      <div class="panel p-b" aria-hidden="true"><svg viewBox="0 0 200 130"><circle cx="55" cy="45" r="22" fill="#e88ca0"/><circle cx="100" cy="35" r="25" fill="#f4b8c8"/><circle cx="145" cy="45" r="22" fill="#d9a7e0"/><circle cx="55" cy="90" r="22" fill="#f4b8c8"/><circle cx="100" cy="85" r="25" fill="#e88ca0"/><circle cx="145" cy="90" r="22" fill="#f7d3de"/><circle cx="100" cy="60" r="8" fill="#f2c14e"/></svg></div>
+      <div class="in"><h3>Flower Wall</h3><p>Lush floral wall panels that soften a venue and glow in celebration photos.</p></div>
+    </article>
+    <article class="card reveal">
+      <div class="panel p-c" aria-hidden="true"><svg viewBox="0 0 200 130"><rect x="55" y="22" width="90" height="88" rx="14" fill="#fff" fill-opacity=".65"/><circle cx="78" cy="44" r="7" fill="#f2c14e"/><circle cx="100" cy="44" r="7" fill="#e88ca0"/><circle cx="122" cy="44" r="7" fill="#f2c14e"/><circle cx="78" cy="88" r="7" fill="#e88ca0"/><circle cx="122" cy="88" r="7" fill="#f2c14e"/><circle cx="100" cy="66" r="10" fill="#b3543f"/></svg></div>
+      <div class="in"><h3>Marquee Letters and Numbers</h3><p>Glowing marquee pieces for ages, initials and milestone moments.</p></div>
+    </article>
+    <article class="card reveal">
+      <div class="panel p-d" aria-hidden="true"><svg viewBox="0 0 200 130"><circle cx="100" cy="48" r="30" fill="#7fc4e8"/><circle cx="66" cy="70" r="20" fill="#b8e0d2"/><circle cx="134" cy="70" r="20" fill="#a8d8f0"/><path d="M100 78 V118 M66 90 V118 M134 90 V118" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></div>
+      <div class="in"><h3>Balloon Centrepieces</h3><p>Table centrepieces matched to a theme, standing alone or alongside a larger setup.</p></div>
+    </article>
+    <article class="card reveal">
+      <div class="panel p-e" aria-hidden="true"><svg viewBox="0 0 200 130"><path d="M40 118 V72 a60 60 0 0 1 120 0 V118" fill="none" stroke="#fff" stroke-width="15"/><circle cx="52" cy="64" r="15" fill="#f7d3de"/><circle cx="92" cy="34" r="14" fill="#fff"/><circle cx="132" cy="38" r="15" fill="#fde8b8"/><circle cx="156" cy="70" r="13" fill="#f7d3de"/></svg></div>
+      <div class="in"><h3>Baby Shower Setup</h3><p>Soft-palette garland, backdrop and marquee styling for a gentle, joyful shower.</p></div>
+    </article>
+    <article class="card reveal">
+      <div class="panel p-f" aria-hidden="true"><svg viewBox="0 0 200 130"><circle cx="58" cy="52" r="26" fill="#e5b95c"/><circle cx="104" cy="40" r="30" fill="#e88ca0"/><circle cx="148" cy="56" r="24" fill="#f6a58c"/><rect x="42" y="92" width="116" height="14" rx="7" fill="#fff" fill-opacity=".7"/></svg></div>
+      <div class="in"><h3>Full Party Package</h3><p>Backdrop, garland, flower wall, marquees and centrepieces in one coordinated look.</p></div>
+    </article>
+  </section>
+
+  <h2 class="reveal">Occasions in view</h2>
+  <p class="sub reveal">The same rental pieces, restyled for the mood of the day.</p>
+  <section class="occasions glass reveal">
+    <ul>
+      <li><strong>Birthdays</strong><br>Bold garlands and glowing numbers as the centrepiece.</li>
+      <li><strong>Baby showers</strong><br>Pastel arches and flower panels in a calm palette.</li>
+      <li><strong>Weddings and proposals</strong><br>Elegant backdrops with soft floral framing.</li>
+      <li><strong>Grand openings</strong><br>Bright balloon columns that draw the eye from the street.</li>
+    </ul>
+  </section>
+
+  <footer>Concept demo — balloons and rentals in Chicago, Illinois</footer>
+</main>
+<script>
+document.querySelectorAll('.flavour').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.body.setAttribute('data-flavour', btn.getAttribute('data-set'));
+    document.querySelectorAll('.flavour').forEach(function (other) {
+      other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlanta, Georgia clothing boutique — Concept Demo</title>
+<meta name="description" content="A labelled concept demo for a clothing boutique in Atlanta, Georgia, with animated liquid-glass styling and collection descriptions.">
+<style>
+:root{color-scheme:light;--ink:#33231d;--accent:#b23a5b;--a:#ffd9c2;--b:#f7a8b8;--c:#b23a5b;--bg:#fff7ef}
+*{box-sizing:border-box;margin:0}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);overflow-x:hidden;transition:background .6s}
+body[data-flavour="sage"]{--accent:#4f7a5a;--a:#e6f0d8;--b:#a8c8a0;--c:#4f7a5a;--bg:#f4f8ef}
+body[data-flavour="dusk"]{--accent:#5b4a8a;--a:#e3d9ff;--b:#b8a8e8;--c:#5b4a8a;--bg:#f3f0fb}
+.blob{position:fixed;border-radius:50%;filter:blur(50px);opacity:.55;pointer-events:none;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+.blob.one{width:320px;height:320px;background:var(--b);top:-90px;right:-70px}
+.blob.two{width:260px;height:260px;background:var(--a);bottom:6%;left:-90px;animation-delay:-6s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-34px,38px) scale(1.12)}}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 0 56px}
+.glass{background:rgba(255,255,255,.52);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 12px 34px rgba(51,35,29,.12)}
+.top{position:sticky;top:10px;z-index:9;margin:10px;padding:12px 16px;border-radius:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px}
+.hero{padding:30px 20px 8px}
+.hero h1{font-size:clamp(36px,8vw,62px);line-height:1.02;font-weight:500}
+.hero p{font-family:Arial,sans-serif;margin:16px 0 20px;line-height:1.65;max-width:620px}
+.art{height:340px;border-radius:28px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--b) 52%,var(--c));box-shadow:0 20px 44px rgba(51,35,29,.18)}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 48%,transparent 62%);background-size:250% 100%;animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{0%{background-position:120% 0}55%,100%{background-position:-120% 0}}
+.marquee{white-space:nowrap;overflow:hidden;font-family:Arial,sans-serif;letter-spacing:.18em;font-size:12px;padding:14px 0;margin-top:22px;box-shadow:inset 0 1px 0 rgba(51,35,29,.14),inset 0 -1px 0 rgba(51,35,29,.14)}
+.marquee span{display:inline-block;animation:slide 20s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.toggle{display:flex;gap:8px;flex-wrap:wrap;padding:20px 20px 4px;font-family:Arial,sans-serif}
+.toggle span{align-self:center;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.toggle button{font-family:Arial,sans-serif;border:0;cursor:pointer;border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.65);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 16px rgba(51,35,29,.1);transition:transform .25s,background .25s,color .25s}
+.toggle button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.toggle button:active{transform:scale(.96)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px}
+.card{border-radius:22px;overflow:hidden;opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.card.show{opacity:1;transform:none}
+.swatch{height:170px;position:relative;overflow:hidden}
+.swatch svg{position:absolute;inset:0;width:100%;height:100%}
+.s1{background:linear-gradient(140deg,#ffe3cf,#f2a0b5 60%,#c95d7c)}
+.s2{background:linear-gradient(140deg,#f6e8d8,#d9b48f 60%,#a97c50)}
+.s3{background:linear-gradient(140deg,#dbe7f5,#8fb0d8 60%,#4a6fa5)}
+.s4{background:linear-gradient(140deg,#efe2ff,#c3a6e8 60%,#7a5aa8)}
+.card .txt{padding:14px 16px 18px}
+.card h3{font-size:20px;font-weight:500}
+.card p{font-family:Arial,sans-serif;font-size:14px;line-height:1.55;color:#6b5a52;margin-top:6px}
+.tag{display:inline-block;margin-top:10px;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.06em;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.7);color:var(--accent)}
+.story{margin:6px 18px 0;padding:24px;border-radius:24px}
+.story h2{font-size:28px;font-weight:500;margin-bottom:10px}
+.story p{font-family:Arial,sans-serif;line-height:1.7;font-size:15px}
+.note{font-family:Arial,sans-serif;font-size:12px;color:#8a776d;padding:22px 20px 0;line-height:1.6}
+@media(max-width:520px){.grid{gap:10px;padding:12px}.swatch{height:130px}.art{height:260px}.card h3{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body data-flavour="rose">
+<div class="blob one" aria-hidden="true"></div>
+<div class="blob two" aria-hidden="true"></div>
+<main>
+<div class="top glass"><b>Concept demo</b><span>Sizes S–3X · Atlanta, Georgia</span></div>
+
+<section class="hero">
+<h1>Atlanta, Georgia clothing boutique</h1>
+<p>A labelled concept demo showing how a boutique collection can look online: new arrivals, occasion pieces and everyday favourites, presented in a calm liquid-glass style that stays smooth on a small screen.</p>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 800 340" preserveAspectRatio="none"><circle cx="640" cy="60" r="130" fill="rgba(255,255,255,.35)"/><circle cx="120" cy="300" r="150" fill="rgba(255,255,255,.25)"/><path d="M0 250 Q 200 170 400 240 T 800 210 V340 H0 Z" fill="rgba(255,255,255,.28)"/><path d="M0 290 Q 220 220 430 280 T 800 260 V340 H0 Z" fill="rgba(255,255,255,.35)"/></svg>
+<div class="shine"></div>
+</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><span>NEW ARRIVALS ✦ SIZES S–3X ✦ OCCASION PIECES ✦ EVERYDAY FAVOURITES ✦ &nbsp;NEW ARRIVALS ✦ SIZES S–3X ✦ OCCASION PIECES ✦ EVERYDAY FAVOURITES ✦ &nbsp;</span></div>
+
+<div class="toggle" role="group" aria-label="Style flavour">
+<span>Flavour</span>
+<button type="button" data-set="rose" aria-pressed="true">Rose</button>
+<button type="button" data-set="sage" aria-pressed="false">Sage</button>
+<button type="button" data-set="dusk" aria-pressed="false">Dusk</button>
+</div>
+
+<section class="grid" aria-label="Collection">
+<article class="card glass">
+<div class="swatch s1" aria-hidden="true"><svg viewBox="0 0 400 170" preserveAspectRatio="none"><circle cx="330" cy="20" r="80" fill="rgba(255,255,255,.35)"/><path d="M0 130 Q 110 80 210 120 T 400 105 V170 H0 Z" fill="rgba(255,255,255,.32)"/></svg></div>
+<div class="txt"><h3>Satin occasion dress</h3><p>Soft shine and an easy drape, made for evenings out and celebrations.</p><span class="tag">Sizes S–3X</span></div>
+</article>
+<article class="card glass">
+<div class="swatch s2" aria-hidden="true"><svg viewBox="0 0 400 170" preserveAspectRatio="none"><circle cx="70" cy="30" r="75" fill="rgba(255,255,255,.35)"/><path d="M0 120 Q 120 70 230 115 T 400 95 V170 H0 Z" fill="rgba(255,255,255,.32)"/></svg></div>
+<div class="txt"><h3>Two-piece set</h3><p>A matching set that dresses up with heels or down with flats.</p><span class="tag">Sizes S–3X</span></div>
+</article>
+<article class="card glass">
+<div class="swatch s3" aria-hidden="true"><svg viewBox="0 0 400 170" preserveAspectRatio="none"><circle cx="320" cy="140" r="85" fill="rgba(255,255,255,.3)"/><path d="M0 60 Q 130 110 240 70 T 400 90 V0 H0 Z" fill="rgba(255,255,255,.28)"/></svg></div>
+<div class="txt"><h3>Denim boutique look</h3><p>Everyday denim with a polished finish, ready for the week ahead.</p><span class="tag">Sizes S–3X</span></div>
+</article>
+<article class="card glass">
+<div class="swatch s4" aria-hidden="true"><svg viewBox="0 0 400 170" preserveAspectRatio="none"><circle cx="80" cy="140" r="80" fill="rgba(255,255,255,.32)"/><circle cx="340" cy="30" r="46" fill="rgba(255,255,255,.4)"/><path d="M0 135 Q 140 90 250 125 T 400 110 V170 H0 Z" fill="rgba(255,255,255,.3)"/></svg></div>
+<div class="txt"><h3>Sequin party dress</h3><p>The statement piece for celebrations, with sparkle in every light.</p><span class="tag">Sizes S–3X</span></div>
+</article>
+</section>
+
+<section class="story glass">
+<h2>The collection</h2>
+<p>Seasonal arrivals sit alongside timeless staples, with inclusive sizing from S to 3X across the range. Each piece is shown with a short description so browsing feels relaxed and clear, whether the visit is in store or online.</p>
+</section>
+
+<p class="note">Concept demo only — a style preview for a clothing boutique in Atlanta, Georgia. Artwork on this page is abstract gradient art.</p>
+</main>
+<script>
+var btns=document.querySelectorAll('.toggle button');
+btns.forEach(function(b){b.addEventListener('click',function(){
+document.body.setAttribute('data-flavour',b.getAttribute('data-set'));
+btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+})});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('show')})});
+document.querySelectorAll('.card').forEach(function(c){io.observe(c)});
+</script>
+</body>
+</html>

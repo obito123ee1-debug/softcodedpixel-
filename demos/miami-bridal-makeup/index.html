@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bridal Makeup in Miami, Florida — Concept Demo</title>
+<meta name="description" content="Concept demo showcasing bridal makeup and hair styling ideas in Miami, Florida.">
+<style>
+:root{--ink:#33261c;--accent:#a87c3f;--deep:#4a3421;--bg:#fbf7f0;--glow1:#f0d9ae;--glow2:#f6cfc0;--tile1:#e9c98f;--tile2:#e8a98f;--tile3:#c99a5b}
+body[data-look="rose"]{--accent:#b45a6e;--deep:#5c2e3a;--bg:#fdf3f2;--glow1:#f6c9c9;--glow2:#f2d7b8;--tile1:#e8a7b4;--tile2:#d97f92;--tile3:#b45a6e}
+body[data-look="pearl"]{--accent:#7d7461;--deep:#3d382e;--bg:#f6f4ef;--glow1:#e6e0d2;--glow2:#d9d2c2;--tile1:#d8cfba;--tile2:#b8ad94;--tile3:#8a7f66}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);overflow-x:hidden;transition:background .5s ease}
+.sans{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+.banner{background:var(--deep);color:#fff;text-align:center;padding:9px 14px;font-size:13px;letter-spacing:.04em;transition:background .5s ease}
+.banner b{color:#ecd9b8}
+nav{position:sticky;top:10px;z-index:20;margin:12px auto 0;width:min(1120px,calc(100% - 24px));display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.62);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(176,132,74,.3),0 10px 30px rgba(74,52,33,.12)}
+nav .brand{font-weight:700;font-size:16px}nav a{color:var(--ink);text-decoration:none;font-size:14px;margin-left:16px}
+nav .cta{background:var(--accent);color:#fff;padding:10px 16px;border-radius:999px;margin-left:16px;min-height:44px;display:inline-flex;align-items:center;transition:background .4s ease}
+@media(max-width:640px){nav a:not(.cta){display:none}}
+.hero{padding:52px 0 26px;text-align:center;position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;pointer-events:none;animation:drift 11s ease-in-out infinite;transition:background .5s ease}
+.b1{width:260px;height:260px;background:var(--glow1);left:-70px;top:20px}.b2{width:220px;height:220px;background:var(--glow2);right:-60px;top:120px;animation-delay:-5s}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(24px,-20px)}}
+.kicker{letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:var(--accent);position:relative}
+h1{font-size:clamp(38px,8vw,68px);line-height:1.05;margin:14px 0 12px;font-weight:600;position:relative}
+h1 em{color:var(--accent)}
+.tag{font-size:clamp(16px,2.6vw,20px);max-width:640px;margin:0 auto;line-height:1.55;opacity:.88;position:relative}
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:24px 0 8px;position:relative}
+.chip{padding:9px 15px;border-radius:999px;font-size:13px;background:rgba(255,255,255,.55);backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(176,132,74,.32)}
+.looks{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;align-items:center;margin:20px 0 4px;position:relative}
+.looks span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.looks button{min-height:44px;padding:10px 18px;border-radius:999px;border:0;cursor:pointer;font-size:14px;background:rgba(255,255,255,.6);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(176,132,74,.4);transition:background .3s,color .3s}
+.looks button.on{background:var(--accent);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0 6px;position:relative}
+.tile{height:200px;border-radius:20px;box-shadow:0 16px 34px rgba(74,52,33,.18);animation:float 7s ease-in-out infinite;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:background .5s ease}
+.tile:nth-child(1){background:linear-gradient(150deg,var(--tile1),var(--tile2))}
+.tile:nth-child(2){background:linear-gradient(150deg,var(--tile2),var(--tile3));animation-delay:-1.8s}
+.tile:nth-child(3){background:linear-gradient(150deg,var(--glow2),var(--tile1));animation-delay:-3.4s}
+.tile:nth-child(4){background:linear-gradient(150deg,var(--tile3),var(--deep));animation-delay:-5s}
+.tile svg{width:72px;height:72px;opacity:.9}
+@media(max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}.tile{height:140px}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.marquee{overflow:hidden;transform:rotate(-1.2deg);background:var(--accent);color:#fff;margin:36px 0 8px;padding:11px 0;transition:background .5s ease}
+.marquee div{display:inline-block;white-space:nowrap;animation:slide 26s linear infinite;font-size:15px;letter-spacing:.14em}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:44px 0 8px}
+h2{font-size:clamp(28px,5vw,42px);margin:0 0 8px;font-weight:600}
+.sub{opacity:.85;line-height:1.6;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:rgba(255,255,255,.66);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4);border-radius:22px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(176,132,74,.24),0 14px 34px rgba(74,52,33,.10);transition:transform .35s ease,box-shadow .35s ease}
+.card:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 1px rgba(176,132,74,.24),0 22px 44px rgba(74,52,33,.16)}
+.card .art{height:150px;display:flex;align-items:center;justify-content:center;transition:background .5s ease}
+.card .art svg{width:60px;height:60px;opacity:.9}
+.a1{background:linear-gradient(140deg,var(--tile1),var(--tile2))}.a2{background:linear-gradient(140deg,var(--tile2),var(--tile3))}
+.a3{background:linear-gradient(140deg,var(--glow1),var(--tile1))}.a4{background:linear-gradient(140deg,var(--glow2),var(--tile2))}
+.a5{background:linear-gradient(140deg,var(--tile3),var(--deep))}.a6{background:linear-gradient(140deg,var(--tile1),var(--glow2))}
+.card .in{padding:18px}
+.card h3{margin:0 0 6px;font-size:20px}
+.card p{margin:0;line-height:1.55;opacity:.86;font-size:15px}
+.reveal{animation:rise .7s ease both}@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{background:rgba(255,255,255,.6);border-radius:20px;padding:20px;box-shadow:inset 0 0 0 1px rgba(176,132,74,.22)}
+.step b{display:inline-flex;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;align-items:center;justify-content:center;margin-bottom:10px;transition:background .4s ease}
+.step p{line-height:1.6;opacity:.88}
+details{background:rgba(255,255,255,.6);border-radius:16px;padding:16px 18px;margin-top:12px;box-shadow:inset 0 0 0 1px rgba(176,132,74,.22)}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details p{line-height:1.6;opacity:.88}
+footer{text-align:center;padding:48px 20px 40px;opacity:.85;line-height:1.7}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body data-look="gold">
+<div class="banner sans"><b>Concept demo</b> — a preview design showcasing styling ideas.</div>
+<nav class="sans"><span class="brand">Bridal Makeup · Miami</span><span><a href="#services">Services</a><a href="#ritual">The ritual</a><a href="#faq">FAQ</a><a class="cta" href="#services">Explore looks</a></span></nav>
+<header class="hero wrap"><div class="blob b1"></div><div class="blob b2"></div>
+<p class="kicker sans">Miami, Florida · Bridal &amp; event glam</p>
+<h1>Soft glam that<br><em>lasts all day.</em></h1>
+<p class="tag">Bridal makeup and hair styling ideas for golden light, happy tears and a full dance floor — with travel styling for destination days.</p>
+<div class="chips sans"><span class="chip">Bridal makeup</span><span class="chip">Makeup + hair</span><span class="chip">Bridal party</span><span class="chip">Event glam</span><span class="chip">Travel styling</span></div>
+<div class="looks sans"><span>Try a palette</span>
+<button type="button" class="on" data-look-btn="gold">Golden</button>
+<button type="button" data-look-btn="rose">Rose</button>
+<button type="button" data-look-btn="pearl">Pearl</button></div>
+<div class="tiles" aria-hidden="true">
+<div class="tile"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3"><path d="M20 88 V46 a30 30 0 0 1 60 0 V88"/><circle cx="50" cy="38" r="9" fill="#fff" stroke="none"/></svg></div>
+<div class="tile"><svg viewBox="0 0 100 100" fill="#fff"><path d="M50 8 L58 42 L92 50 L58 58 L50 92 L42 58 L8 50 L42 42 Z"/></svg></div>
+<div class="tile"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="4"><circle cx="38" cy="58" r="24"/><circle cx="62" cy="58" r="24"/></svg></div>
+<div class="tile"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3"><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="19" opacity=".65"/><circle cx="50" cy="50" r="8" fill="#fff" stroke="none"/></svg></div>
+</div></header>
+<div class="marquee sans" aria-hidden="true"><div>MIAMI, FLORIDA ✦ BRIDAL MAKEUP ✦ MAKEUP + HAIR ✦ SOFT GLAM ✦ TRAVEL STYLING ✦ MIAMI, FLORIDA ✦ BRIDAL MAKEUP ✦ MAKEUP + HAIR ✦ SOFT GLAM ✦ TRAVEL STYLING ✦&nbsp;</div></div>
+<main class="wrap">
+<section id="services"><h2 class="reveal">Services</h2>
+<p class="sub reveal">A look at the styling services this concept showcases, from the wedding morning to the last dance.</p>
+<div class="grid">
+<article class="card reveal"><div class="art a1" aria-hidden="true"><svg viewBox="0 0 100 100" fill="#fff"><path d="M50 8 L58 42 L92 50 L58 58 L50 92 L42 58 L8 50 L42 42 Z"/></svg></div><div class="in"><h3>Bridal Makeup</h3><p class="sans">Signature soft-glam bridal makeup with glowing skin, lashes and a finish made to last through every hug and happy tear.</p></div></article>
+<article class="card reveal"><div class="art a2" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3"><path d="M20 88 V46 a30 30 0 0 1 60 0 V88"/><circle cx="50" cy="38" r="9" fill="#fff" stroke="none"/></svg></div><div class="in"><h3>Bridal Makeup + Hair</h3><p class="sans">The full look planned together — makeup and hair styled as one, with veil placement as the finishing touch.</p></div></article>
+<article class="card reveal"><div class="art a3" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3"><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="19" opacity=".65"/><circle cx="50" cy="50" r="8" fill="#fff" stroke="none"/></svg></div><div class="in"><h3>Bridal Trial Styling</h3><p class="sans">A relaxed rehearsal of the wedding look, so the day itself unfolds calmly and the style is already familiar.</p></div></article>
+<article class="card reveal"><div class="art a4" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="4"><circle cx="38" cy="58" r="24"/><circle cx="62" cy="58" r="24"/></svg></div><div class="in"><h3>Bridal Party Glam</h3><p class="sans">Polished makeup for bridesmaids and family, matched to the wedding palette and the light of the venue.</p></div></article>
+<article class="card reveal"><div class="art a5" aria-hidden="true"><svg viewBox="0 0 100 100" fill="#fff"><path d="M50 12 C64 30 64 48 50 62 C36 48 36 30 50 12 Z"/><path d="M22 70 C40 60 60 60 78 70 C62 84 38 84 22 70 Z" opacity=".75"/></svg></div><div class="in"><h3>Event &amp; Photoshoot Glam</h3><p class="sans">Camera-ready glam for parties, shoots and celebrations across Miami, tuned to flash and daylight alike.</p></div></article>
+<article class="card reveal"><div class="art a6" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="3"><path d="M14 78 C34 40 66 40 86 78"/><circle cx="50" cy="30" r="10" fill="#fff" stroke="none"/></svg></div><div class="in"><h3>Touch-Up Essentials</h3><p class="sans">Lip colour, blotting papers and mini essentials that keep the look fresh from first look to last song.</p></div></article>
+</div></section>
+<section id="ritual"><h2 class="reveal">The getting-ready ritual</h2>
+<div class="steps">
+<div class="step reveal"><b class="sans">1</b><h3>Skin first</h3><p class="sans">Gentle prep and a luminous base, layered lightly so skin still looks like skin.</p></div>
+<div class="step reveal"><b class="sans">2</b><h3>Soft definition</h3><p class="sans">Warm tones, fluttery lashes and a lip shade chosen for golden-hour light.</p></div>
+<div class="step reveal"><b class="sans">3</b><h3>Set to last</h3><p class="sans">A fine setting finish that holds through tears, hugs and a full dance floor.</p></div>
+</div></section>
+<section id="faq"><h2 class="reveal">Good to know</h2>
+<details class="reveal"><summary>Is travel styling part of the concept?</summary><p class="sans">Yes — the concept includes travel beyond Miami, Florida for weddings and events, with styling brought to wherever the day unfolds.</p></details>
+<details class="reveal"><summary>Can hair and makeup be styled together?</summary><p class="sans">Yes, makeup and hair are showcased as one complete look for the bride and the party, planned together from the start.</p></details>
+<details class="reveal"><summary>What does a trial styling session cover?</summary><p class="sans">A trial is the calm way to test a look ahead of the day — inspiration in hand, leaving with a style that is already proven to wear well.</p></details>
+</section>
+</main>
+<footer class="sans">Bridal Makeup · Miami, Florida<br>Concept demo — a preview design showcasing styling ideas.</footer>
+<script>
+document.querySelectorAll('[data-look-btn]').forEach(function(btn){
+ btn.addEventListener('click',function(){
+  document.body.setAttribute('data-look',btn.getAttribute('data-look-btn'));
+  document.querySelectorAll('[data-look-btn]').forEach(function(b){b.classList.toggle('on',b===btn);});
+ });
+});
+</script></body></html>

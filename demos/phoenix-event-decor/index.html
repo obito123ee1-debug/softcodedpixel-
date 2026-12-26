@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" data-flavour="burgundy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phoenix Event Decor — Concept Demo</title>
+<meta name="description" content="Labelled concept demo. Event decor and balloon art styles in Phoenix, Arizona.">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg1:#f7e3dc;--bg2:#f3d3d8;--bg3:#f9ecd2;
+  --ink:#33201a;--muted:#6d5148;--accent:#a34a34;--accent2:#c98a3d;
+  --glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.72);--edge:rgba(255,255,255,.85);
+  --chip:rgba(255,255,255,.68);--shadow:rgba(120,60,40,.16);
+  --hero-a:#7e2f3c;--hero-b:#b3543f;--hero-c:#e0a458;--hero-d:#f2c9b8;
+}
+html[data-flavour="blush"]{--accent:#b0526b;--accent2:#d99a6c;--hero-a:#a95d74;--hero-b:#d98aa0;--hero-c:#efc3a5;--hero-d:#f8e3d5;--bg1:#f9e2e4;--bg2:#f6d7dc;--bg3:#fbeedd}
+html[data-flavour="sage"]{--accent:#5f7261;--accent2:#b08d4f;--hero-a:#46584c;--hero-b:#7d927f;--hero-c:#cbb27a;--hero-d:#e8e4cf;--bg1:#e6e8da;--bg2:#dfe5d8;--bg3:#f4ecd8}
+@media(prefers-color-scheme:dark){
+  :root{--bg1:#241418;--bg2:#2c1a20;--bg3:#2a2118;--ink:#f6e8dd;--muted:#d3bda9;--glass:rgba(58,38,40,.55);--glass2:rgba(66,44,46,.72);--edge:rgba(255,230,210,.22);--chip:rgba(255,235,220,.12);--shadow:rgba(0,0,0,.35)}
+}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);overflow-x:clip;
+  background:linear-gradient(150deg,var(--bg1),var(--bg2) 52%,var(--bg3));min-height:100vh;transition:background .8s}
+.blob{position:fixed;clip-path:circle(50%);filter:blur(52px);opacity:.55;z-index:0;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.b1{width:340px;height:340px;background:#ffd9c7;top:-110px;left:-110px}
+.b2{width:300px;height:300px;background:#f6c9d8;top:42%;right:-140px;animation-delay:-5s}
+.b3{width:260px;height:260px;background:#ffe9b8;bottom:-100px;left:16%;animation-delay:-9s}
+@keyframes drift{to{transform:translate(38px,30px) scale(1.12)}}
+.wrap{position:relative;z-index:1;max-width:1060px;margin:auto;padding:18px 18px 72px}
+.glass{background:var(--glass);backdrop-filter:blur(16px) saturate(1.45);-webkit-backdrop-filter:blur(16px) saturate(1.45);
+  box-shadow:inset 0 0 0 1px var(--edge),0 18px 45px var(--shadow);clip-path:inset(0 round 28px)}
+.label{display:inline-block;background:var(--ink);color:var(--bg3);padding:8px 14px;clip-path:inset(0 round 999px);
+  font:700 12px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.hero{padding:26px 22px;margin-top:14px;display:grid;gap:22px;position:relative}
+h1{font-size:clamp(38px,9vw,72px);line-height:.98;margin:16px 0;font-weight:500}
+h1 em{color:var(--accent)}
+.lede{font:400 17px/1.65 system-ui,sans-serif;color:var(--muted);max-width:620px;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.pill{font:600 13px system-ui,sans-serif;padding:8px 12px;clip-path:inset(0 round 999px);background:var(--chip);box-shadow:inset 0 0 0 1px var(--edge)}
+.stage{position:relative;min-height:420px;overflow:hidden;clip-path:inset(0 round 24px);
+  background:linear-gradient(165deg,var(--hero-a),var(--hero-b) 46%,var(--hero-c) 82%,var(--hero-d));
+  transition:background .8s;animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage .sheen{position:absolute;inset:-40% -70%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.38) 50%,transparent 58%);
+  animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{0%,55%{transform:translateX(-55%)}85%,100%{transform:translateX(55%)}}
+.orb{position:absolute;clip-path:circle(50%);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,255,255,.18) 55%,rgba(255,255,255,.05));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 14px 30px rgba(60,20,20,.18);animation:bob 5.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.marquee{overflow:hidden;white-space:nowrap;padding:16px 0 2px;font:700 13px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.marquee span{display:inline-block;animation:slide 24s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+h2{font-size:clamp(30px,7vw,46px);font-weight:500;margin:46px 0 8px}
+.sub{font:400 15px/1.6 system-ui,sans-serif;color:var(--muted);margin:0;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:20px}
+.card{overflow:hidden;clip-path:inset(0 round 24px);background:var(--glass2);
+  box-shadow:inset 0 0 0 1px var(--edge),0 12px 30px var(--shadow);transition:transform .35s}
+.card:hover{transform:translateY(-6px) rotate(-.4deg)}
+.art{height:190px;position:relative;overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.a1{background:linear-gradient(155deg,#6e2735,#a34a34 58%,#e0a458)}
+.a2{background:linear-gradient(155deg,#c98aa0,#eec3cd 58%,#f7e3c8)}
+.a3{background:linear-gradient(155deg,#8a4a63,#c97b6a 58%,#f0c297)}
+.a4{background:linear-gradient(155deg,#7a5a3a,#b08d5f 58%,#e8d3ac)}
+.a5{background:linear-gradient(155deg,#4a2c3d,#8e4a5a 58%,#d99a6c)}
+.a6{background:linear-gradient(155deg,#5f7261,#a9b79b 58%,#efe3c2)}
+.in{padding:18px}
+.card h3{margin:0 0 7px;font-size:21px;font-weight:500}
+.card p{font:400 14px/1.6 system-ui,sans-serif;color:var(--muted);margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font:600 12px system-ui,sans-serif;padding:6px 10px;clip-path:inset(0 round 999px);background:var(--chip);color:var(--accent);box-shadow:inset 0 0 0 1px var(--edge)}
+.flavours{padding:24px 22px;margin-top:20px;display:grid;gap:20px}
+.toggle{display:flex;flex-wrap:wrap;gap:8px}
+.toggle button{all:unset;cursor:pointer;display:inline-block;padding:12px 18px;clip-path:inset(0 round 999px);background:var(--chip);color:var(--ink);
+  font:700 14px system-ui,sans-serif;box-shadow:inset 0 0 0 1px var(--edge);transition:background .3s,color .3s,transform .3s}
+.toggle button:hover{transform:translateY(-2px)}
+.toggle button[aria-pressed="true"]{background:var(--accent);color:#fff8f1}
+.preview{min-height:220px;position:relative;overflow:hidden;clip-path:inset(0 round 22px);
+  background:linear-gradient(150deg,var(--hero-a),var(--hero-b) 48%,var(--hero-c) 84%,var(--hero-d));transition:background .8s}
+.preview svg{position:absolute;inset:0;width:100%;height:100%}
+.preview .cap{position:absolute;left:16px;right:16px;bottom:16px;padding:14px 16px;clip-path:inset(0 round 16px);
+  background:rgba(255,255,255,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#33201a}
+.cap strong{display:block;font-size:19px;font-weight:500;margin-bottom:3px}
+.cap span{font:400 13.5px/1.55 system-ui,sans-serif;color:#5b4238}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:20px}
+.step{padding:22px;clip-path:inset(0 round 24px);background:var(--glass2);box-shadow:inset 0 0 0 1px var(--edge),0 12px 30px var(--shadow)}
+.step .n{font-size:34px;color:var(--accent2);line-height:1}
+.step h3{margin:10px 0 7px;font-size:20px;font-weight:500}
+.step p{font:400 14px/1.6 system-ui,sans-serif;color:var(--muted);margin:0}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:none}
+footer{text-align:center;padding:40px 10px 6px;font:600 13px system-ui,sans-serif;color:var(--muted)}
+@media(min-width:760px){.hero{grid-template-columns:1.05fr .95fr;align-items:center}.flavours{grid-template-columns:.9fr 1.1fr;align-items:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<main class="wrap">
+
+<section class="hero glass">
+  <div>
+    <span class="label">Concept demo</span>
+    <h1>Phoenix celebrations, <em>styled to be remembered.</em></h1>
+    <p class="lede">A labelled concept for luxury event decor and balloon art in Phoenix, Arizona — velvet backdrops, sequin walls, florals, candles and balloon garlands in layered colour palettes for birthdays, proposals, weddings and holiday gatherings.</p>
+    <div class="pills">
+      <span class="pill">Phoenix, Arizona</span>
+      <span class="pill">Balloon art</span>
+      <span class="pill">Luxury backdrops</span>
+      <span class="pill">Proposals and birthdays</span>
+      <span class="pill">Weddings and holidays</span>
+    </div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice">
+      <path d="M70 460 V210 a130 130 0 0 1 260 0 V460 Z" fill="rgba(255,255,255,.16)"/>
+      <path d="M105 460 V225 a95 95 0 0 1 190 0 V460 Z" fill="rgba(255,255,255,.14)"/>
+      <circle cx="66" cy="120" r="34" fill="rgba(255,255,255,.5)"/>
+      <circle cx="104" cy="82" r="24" fill="rgba(255,240,220,.65)"/>
+      <circle cx="338" cy="104" r="30" fill="rgba(255,255,255,.45)"/>
+      <circle cx="306" cy="66" r="19" fill="rgba(255,240,220,.6)"/>
+      <circle cx="52" cy="300" r="17" fill="rgba(255,255,255,.4)"/>
+      <circle cx="356" cy="286" r="15" fill="rgba(255,255,255,.4)"/>
+      <ellipse cx="200" cy="438" rx="150" ry="16" fill="rgba(70,25,25,.22)"/>
+    </svg>
+    <div class="orb" style="width:74px;height:74px;left:12%;top:16%"></div>
+    <div class="orb" style="width:46px;height:46px;right:14%;top:26%;animation-delay:-2s"></div>
+    <div class="orb" style="width:34px;height:34px;left:24%;bottom:20%;animation-delay:-3.5s"></div>
+    <div class="sheen"></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><span>Luxury decor • Balloon art • Phoenix, Arizona • Birthdays • Proposals • Weddings &nbsp;•&nbsp; Luxury decor • Balloon art • Phoenix, Arizona • Birthdays • Proposals • Weddings &nbsp;•&nbsp;</span></div>
+
+<h2 class="reveal">Signature setups</h2>
+<p class="sub reveal">Six styling directions, each built from layered drapery, balloons, florals and candlelight.</p>
+
+<section class="grid">
+  <article class="card reveal"><div class="art a1" aria-hidden="true"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice"><path d="M90 190 V95 a70 70 0 0 1 140 0 V190 Z" fill="rgba(255,255,255,.2)"/><circle cx="52" cy="52" r="22" fill="rgba(255,255,255,.5)"/><circle cx="272" cy="44" r="17" fill="rgba(255,240,220,.6)"/><circle cx="250" cy="130" r="12" fill="rgba(255,255,255,.4)"/></svg></div>
+    <div class="in"><h3>Velvet and Sequin Backdrop</h3><p>Burgundy velvet drapery, a sequin panel, florals and a full balloon frame for a grand focal wall.</p>
+    <div class="tags"><span class="tag">Drapery</span><span class="tag">Sequin</span><span class="tag">Florals</span></div></div></article>
+
+  <article class="card reveal"><div class="art a2" aria-hidden="true"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice"><path d="M40 190 a130 130 0 0 1 240 0" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="26"/><circle cx="70" cy="70" r="16" fill="rgba(255,255,255,.65)"/><circle cx="252" cy="66" r="13" fill="rgba(255,255,255,.55)"/></svg></div>
+    <div class="in"><h3>Blush Balloon Birthday</h3><p>Pink, cream and gold balloon arch with roses, a sequin backdrop and velvet pedestals.</p>
+    <div class="tags"><span class="tag">Balloon arch</span><span class="tag">Roses</span><span class="tag">Pedestals</span></div></div></article>
+
+  <article class="card reveal"><div class="art a3" aria-hidden="true"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice"><circle cx="60" cy="60" r="30" fill="rgba(255,255,255,.4)"/><circle cx="112" cy="42" r="22" fill="rgba(255,240,220,.55)"/><circle cx="168" cy="58" r="27" fill="rgba(255,255,255,.35)"/><circle cx="226" cy="40" r="20" fill="rgba(255,240,220,.5)"/><circle cx="274" cy="66" r="24" fill="rgba(255,255,255,.4)"/></svg></div>
+    <div class="in"><h3>Organic Balloon Garland</h3><p>A layered garland in a chosen palette, scaled for entrances, dessert tables and backdrop walls.</p>
+    <div class="tags"><span class="tag">Garland</span><span class="tag">Entrances</span><span class="tag">Dessert tables</span></div></div></article>
+
+  <article class="card reveal"><div class="art a4" aria-hidden="true"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice"><rect x="95" y="42" width="130" height="106" rx="14" fill="rgba(255,248,232,.55)"/><circle cx="160" cy="84" r="20" fill="rgba(255,255,255,.6)"/><rect x="122" y="118" width="76" height="8" rx="4" fill="rgba(255,255,255,.65)"/></svg></div>
+    <div class="in"><h3>Wooden Celebration Plaque</h3><p>A wooden plaque styled into the scene for birthdays, baby celebrations and reveal moments.</p>
+    <div class="tags"><span class="tag">Wood</span><span class="tag">Birthdays</span><span class="tag">Reveals</span></div></div></article>
+
+  <article class="card reveal"><div class="art a5" aria-hidden="true"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice"><path d="M105 190 V100 a55 55 0 0 1 110 0 V190 Z" fill="rgba(255,255,255,.18)"/><circle cx="62" cy="148" r="9" fill="rgba(255,220,170,.9)"/><circle cx="92" cy="162" r="7" fill="rgba(255,220,170,.8)"/><circle cx="232" cy="160" r="7" fill="rgba(255,220,170,.8)"/><circle cx="262" cy="146" r="9" fill="rgba(255,220,170,.9)"/></svg></div>
+    <div class="in"><h3>Candlelit Proposal Scene</h3><p>Sequin wall, soft draping, a balloon frame and a candle-lined walkway for a milestone moment.</p>
+    <div class="tags"><span class="tag">Candles</span><span class="tag">Walkway</span><span class="tag">Sequin wall</span></div></div></article>
+
+  <article class="card reveal"><div class="art a6" aria-hidden="true"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice"><ellipse cx="160" cy="140" rx="118" ry="26" fill="rgba(255,255,255,.4)"/><circle cx="118" cy="104" r="17" fill="rgba(255,255,255,.55)"/><circle cx="162" cy="92" r="21" fill="rgba(255,248,232,.65)"/><circle cx="206" cy="106" r="15" fill="rgba(255,255,255,.5)"/></svg></div>
+    <div class="in"><h3>Styled Tablescape</h3><p>Linens, chargers, glassware and floral centrepieces arranged across guest tables.</p>
+    <div class="tags"><span class="tag">Linens</span><span class="tag">Glassware</span><span class="tag">Centrepieces</span></div></div></article>
+</section>
+
+<h2 class="reveal">Colour flavours</h2>
+<p class="sub reveal">Tap a palette and watch the whole scene shift.</p>
+<section class="flavours glass reveal">
+  <div>
+    <div class="toggle" role="group" aria-label="Colour flavour">
+      <button type="button" data-flavour="burgundy" aria-pressed="true">Burgundy and gold</button>
+      <button type="button" data-flavour="blush" aria-pressed="false">Blush and cream</button>
+      <button type="button" data-flavour="sage" aria-pressed="false">Sage and pearl</button>
+    </div>
+    <p class="sub" style="margin-top:16px">One scene, three moods — deep and dramatic, soft and romantic, or calm and garden-inspired.</p>
+  </div>
+  <div class="preview" aria-hidden="true">
+    <svg viewBox="0 0 460 240" preserveAspectRatio="xMidYMid slice">
+      <path d="M140 240 V120 a90 90 0 0 1 180 0 V240 Z" fill="rgba(255,255,255,.18)"/>
+      <circle cx="86" cy="70" r="26" fill="rgba(255,255,255,.5)"/>
+      <circle cx="382" cy="60" r="20" fill="rgba(255,240,220,.6)"/>
+      <circle cx="352" cy="150" r="13" fill="rgba(255,255,255,.4)"/>
+    </svg>
+    <div class="cap"><strong id="capTitle">Burgundy and gold</strong><span id="capText">Velvet depth, sequin sparkle and warm candlelight.</span></div>
+  </div>
+</section>
+
+<h2 class="reveal">How a scene comes together</h2>
+<section class="steps">
+  <div class="step reveal"><div class="n">01</div><h3>Palette</h3><p>Colours set the mood first — burgundy and gold, blush and cream, or sage and pearl.</p></div>
+  <div class="step reveal"><div class="n">02</div><h3>Layers</h3><p>Drapery, sequin, balloons and florals stack into depth, from backdrop to tabletop.</p></div>
+  <div class="step reveal"><div class="n">03</div><h3>Finishing touches</h3><p>Candles, pedestals and glassware carry the palette through every corner of the room.</p></div>
+</section>
+
+<footer>Concept demo • Event decor in Phoenix, Arizona</footer>
+</main>
+<script>
+var captions={
+  burgundy:['Burgundy and gold','Velvet depth, sequin sparkle and warm candlelight.'],
+  blush:['Blush and cream','Soft roses, pale balloons and a gentle glow.'],
+  sage:['Sage and pearl','Garden greens, pearl tones and calm, airy layers.']
+};
+var buttons=document.querySelectorAll('.toggle button');
+buttons.forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var key=btn.getAttribute('data-flavour');
+    document.documentElement.setAttribute('data-flavour',key);
+    buttons.forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false')});
+    document.getElementById('capTitle').textContent=captions[key][0];
+    document.getElementById('capText').textContent=captions[key][1];
+  });
+});
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>

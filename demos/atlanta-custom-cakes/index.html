@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Custom Cakes in Atlanta, Georgia — Concept Demo</title>
+<meta name="description" content="Labelled concept demo for custom cakes in Atlanta, Georgia.">
+<style>
+:root{--ink:#3a2a2e;--muted:#6f565e;--deep:#7c4a3a;--rose:#eec9d2;--cream:#f3e2c8;--accent:#b76e79;--accent2:#d9a05b;--glass:rgba(255,255,255,.58);--glass2:rgba(255,255,255,.78);--shadow:0 18px 44px rgba(124,74,58,.16)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(160deg,#fbf4ee 0%,#f7e8e4 48%,#f3e6d8 100%);overflow-x:hidden;min-height:100vh}
+.blob{position:fixed;border-radius:50%;filter:blur(52px);opacity:.55;z-index:0;pointer-events:none;animation:drift 15s ease-in-out infinite alternate}
+.b1{width:360px;height:360px;background:radial-gradient(circle at 35% 35%,#fff3d6,var(--cream));top:-130px;right:-110px}
+.b2{width:320px;height:320px;background:radial-gradient(circle at 35% 35%,#ffe3ea,var(--rose));bottom:-110px;left:-120px;animation-delay:-6s}
+.b3{width:220px;height:220px;background:radial-gradient(circle at 35% 35%,#e8f0e4,#cfe0cb);top:44%;right:-130px;animation-delay:-10s;opacity:.4}
+@keyframes drift{to{transform:translate(-42px,52px) scale(1.13)}}
+.wrap{position:relative;z-index:1;max-width:1060px;margin:auto;padding:0 18px 60px}
+.concept{position:sticky;top:10px;z-index:20;margin:12px auto 0;max-width:1060px;width:calc(100% - 24px);padding:11px 18px;border-radius:999px;background:var(--glass);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.9);font:600 12.5px/1.45 system-ui,-apple-system,sans-serif;text-align:center;letter-spacing:.02em}
+header{padding:54px 0 8px;text-align:center}
+.kicker{font:700 12px system-ui,-apple-system,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--deep)}
+h1{font-size:clamp(40px,8vw,70px);line-height:1.03;font-weight:500;margin:16px 0}
+h1 em{color:var(--deep);font-style:italic}
+.sub{font:400 16.5px/1.65 system-ui,-apple-system,sans-serif;color:var(--muted);max-width:560px;margin:auto}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:24px 0 6px}
+.pill{font:600 12.5px system-ui,-apple-system,sans-serif;padding:9px 15px;border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 22px rgba(124,74,58,.10)}
+.hero{margin:32px 0 8px;border-radius:34px;overflow:hidden;box-shadow:0 28px 64px rgba(124,74,58,.24),inset 0 1px 0 rgba(255,255,255,.9);position:relative;background:linear-gradient(150deg,#fdf6ee,#f6dfe3 55%,#eed9c2)}
+.hero svg{display:block;width:100%;height:auto}
+.hero figcaption{position:absolute;left:14px;bottom:14px;padding:10px 16px;border-radius:16px;background:var(--glass2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:600 13px system-ui,-apple-system,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 26px rgba(124,74,58,.14)}
+.float{animation:floaty 5.5s ease-in-out infinite alternate}
+.float2{animation:floaty 6.5s ease-in-out infinite alternate-reverse}
+@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+.marquee{overflow:hidden;white-space:nowrap;padding:22px 0 4px;font-style:italic;font-size:19px;color:var(--deep)}
+.marquee span{display:inline-block;animation:slide 28s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+h2{font-size:clamp(28px,5vw,40px);font-weight:500;margin:48px 0 8px}
+.note{font:400 14.5px/1.65 system-ui,-apple-system,sans-serif;color:#7a646b;margin-bottom:22px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--glass);backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);border-radius:26px;overflow:hidden;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.9);transition:transform .35s ease}
+.card:hover{transform:translateY(-6px) rotate(-.4deg)}
+.card .art{display:block;width:100%;height:auto}
+.card .in{padding:17px}
+.card h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.card p{font:400 13.5px/1.6 system-ui,-apple-system,sans-serif;color:var(--muted)}
+.tag{display:inline-block;margin-top:13px;font:700 10.5px system-ui,-apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:inset 0 1px 0 #fff}
+.panel{margin-top:18px;padding:26px;border-radius:30px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.92)}
+.panel-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center}
+.lab{font:700 12px system-ui,-apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);display:block;margin:18px 0 9px}
+.lab:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 13.5px system-ui,-apple-system,sans-serif;padding:10px 16px;border-radius:999px;border:0;background:rgba(255,255,255,.85);cursor:pointer;transition:transform .2s,background .2s,color .2s;color:#5b444b;box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(124,74,58,.10)}
+.chip:hover{transform:translateY(-2px)}
+.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chip.on{background:linear-gradient(135deg,var(--deep),var(--accent));color:#fff}
+.preview{border-radius:26px;padding:26px 22px;text-align:center;background:linear-gradient(150deg,var(--pv1,#fdf6ee),var(--pv2,#f6dfe3));box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 16px 36px rgba(124,74,58,.15);overflow:hidden;position:relative}
+.preview::after{content:"";position:absolute;inset:-40% -20%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);animation:sheen 6s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,55%{transform:translateX(-70%)}90%,100%{transform:translateX(70%)}}
+.preview svg{width:min(210px,72%);height:auto;position:relative;z-index:1}
+.preview h3{font-size:23px;font-weight:600;margin:10px 0 6px;position:relative;z-index:1}
+.preview p{font:400 13.5px/1.6 system-ui,-apple-system,sans-serif;color:var(--muted);position:relative;z-index:1}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}
+.step{padding:22px;border-radius:24px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 34px rgba(124,74,58,.12),inset 0 1px 0 rgba(255,255,255,.9)}
+.step b{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 18px rgba(183,110,121,.35)}
+.step h3{margin:13px 0 6px;font-size:18.5px}
+.step p{font:400 13.5px/1.65 system-ui,-apple-system,sans-serif;color:var(--muted)}
+details{padding:16px 19px;margin-bottom:10px;border-radius:19px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 26px rgba(124,74,58,.09);font:400 14.5px/1.65 system-ui,-apple-system,sans-serif}
+summary{font-weight:700;cursor:pointer}
+details p{margin-top:8px;color:var(--muted)}
+footer{text-align:center;padding:48px 0 4px;font:500 13px/1.85 system-ui,-apple-system,sans-serif;color:#93757d}
+.reveal{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:none}
+@media(max-width:720px){.panel-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:11px}.card h3{font-size:16.5px}.card .in{padding:13px}.card p{font-size:12.5px}.panel{padding:19px}.wrap{padding:0 14px 52px}.hero figcaption{left:10px;bottom:10px;font-size:12px;padding:8px 12px}}
+@media(max-width:350px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="concept">✦ Concept demo — a design preview for custom cakes in Atlanta, Georgia. Not a live storefront.</div>
+<div class="wrap">
+<header>
+<div class="kicker">Custom Cakes · Atlanta, Georgia</div>
+<h1>Your date, your cake,<br><em>made to match.</em></h1>
+<p class="sub">Layered celebration cakes and matching cupcakes, shaped around colour, texture and the mood of the day.</p>
+<div class="pills"><span class="pill">Celebration layers</span><span class="pill">Matching cupcakes</span><span class="pill">Vintage piping</span><span class="pill">Atlanta, Georgia</span></div>
+</header>
+<figure class="hero reveal" aria-label="Illustrated layered celebration cake with ribbon bows">
+<svg viewBox="0 0 960 560" role="img" aria-hidden="true">
+<defs>
+<linearGradient id="arch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8ef"/><stop offset="1" stop-color="#f2d7dc"/></linearGradient>
+<linearGradient id="tierA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3e4da"/></linearGradient>
+<linearGradient id="tierB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf1f2"/><stop offset="1" stop-color="#eec9d2"/></linearGradient>
+<radialGradient id="gold" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ffe9b8"/><stop offset="1" stop-color="#c98f3d"/></radialGradient>
+</defs>
+<path d="M300 520 V250 a180 180 0 0 1 360 0 V520 Z" fill="url(#arch)" opacity=".85"/>
+<circle cx="168" cy="128" r="52" fill="#f3e2c8" opacity=".65"/>
+<circle cx="806" cy="104" r="38" fill="#eec9d2" opacity=".7"/>
+<circle cx="850" cy="392" r="64" fill="#ffffff" opacity=".38"/>
+<circle cx="112" cy="404" r="46" fill="#ffffff" opacity=".42"/>
+<g fill="#c98f3d" opacity=".8"><path d="M212 196 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5 Z"/><path d="M752 218 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4 Z"/><path d="M700 118 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 Z"/></g>
+<g class="float">
+<ellipse cx="480" cy="500" rx="238" ry="24" fill="#7c4a3a" opacity=".14"/>
+<rect x="302" y="386" width="356" height="104" rx="20" fill="url(#tierA)"/>
+<rect x="340" y="292" width="280" height="100" rx="18" fill="url(#tierB)"/>
+<rect x="378" y="208" width="204" height="90" rx="16" fill="url(#tierA)"/>
+<path d="M378 224 q17 22 34 0 q17 22 34 0 q17 22 34 0 q17 22 34 0 q17 22 34 0 q17 22 34 0 v-16 h-204 Z" fill="#ffffff" opacity=".9"/>
+<path d="M340 308 q20 24 40 0 q20 24 40 0 q20 24 40 0 q20 24 40 0 q20 24 40 0 q20 24 40 0 q20 24 40 0 v-16 h-280 Z" fill="#fff7f8" opacity=".92"/>
+<g fill="#2e2428"><path d="M480 252 l-34 -18 v36 Z"/><path d="M480 252 l34 -18 v36 Z"/><circle cx="480" cy="252" r="8"/><path d="M398 344 l-28 -15 v30 Z"/><path d="M398 344 l28 -15 v30 Z"/><circle cx="398" cy="344" r="7"/><path d="M566 344 l-28 -15 v30 Z"/><path d="M566 344 l28 -15 v30 Z"/><circle cx="566" cy="344" r="7"/><path d="M480 440 l-30 -16 v32 Z"/><path d="M480 440 l30 -16 v32 Z"/><circle cx="480" cy="440" r="7.5"/></g>
+<g fill="url(#gold)"><circle cx="418" cy="198" r="15"/><circle cx="480" cy="184" r="19"/><circle cx="544" cy="198" r="15"/><circle cx="356" cy="430" r="10"/><circle cx="612" cy="430" r="10"/><circle cx="480" cy="394" r="8"/></g>
+<rect x="468" y="492" width="24" height="26" rx="6" fill="#d9a05b"/>
+<ellipse cx="480" cy="522" rx="120" ry="12" fill="#e8cfae"/>
+</g>
+<g class="float2">
+<path d="M196 452 h84 l-12 62 h-60 Z" fill="#f2cfd6"/><path d="M192 452 q10 -34 46 -30 q36 -4 46 30 q-46 14 -92 0Z" fill="#ffffff"/><circle cx="238" cy="412" r="11" fill="url(#gold)"/>
+<path d="M690 452 h84 l-12 62 h-60 Z" fill="#f3e2c8"/><path d="M686 452 q10 -34 46 -30 q36 -4 46 30 q-46 14 -92 0Z" fill="#ffffff"/><circle cx="732" cy="412" r="11" fill="#b76e79"/>
+</g>
+</svg>
+<figcaption>Black-bow celebration layers · concept illustration</figcaption>
+</figure>
+<div class="marquee" aria-hidden="true"><span>calendar cakes · matching cupcakes · vintage piping · chocolate drip · gold detail · soft buttercream &nbsp;·&nbsp; calendar cakes · matching cupcakes · vintage piping · chocolate drip · gold detail · soft buttercream &nbsp;·&nbsp; </span></div>
+<h2 class="reveal">Signature collection</h2>
+<p class="note reveal">A glimpse of styles a finished site could showcase — each design shaped to the celebration, from quiet and classic to playful and bold.</p>
+<div class="grid">
+<article class="card reveal">
+<svg class="art" viewBox="0 0 400 300" role="img" aria-label="Illustrated white cake with dark ribbon bows"><rect width="400" height="300" fill="#f7e9e2"/><circle cx="200" cy="150" r="112" fill="#fdf6ee"/><rect x="104" y="168" width="192" height="82" rx="14" fill="#ffffff"/><rect x="130" y="98" width="140" height="76" rx="13" fill="#fdf1f2"/><g fill="#2e2428"><path d="M200 136 l-26 -14 v28 Z"/><path d="M200 136 l26 -14 v28 Z"/><circle cx="200" cy="136" r="6.5"/><path d="M200 210 l-24 -13 v26 Z"/><path d="M200 210 l24 -13 v26 Z"/><circle cx="200" cy="210" r="6"/></g><g fill="#c98f3d"><circle cx="162" cy="90" r="11"/><circle cx="200" cy="80" r="14"/><circle cx="238" cy="90" r="11"/></g><ellipse cx="200" cy="262" rx="118" ry="10" fill="#e8cfae"/></svg>
+<div class="in"><h3>Black Bow Layers</h3><p>Clean white buttercream, dark ribbon bows and gold spheres — timeless and photo-ready.</p><span class="tag">Classic</span></div>
+</article>
+<article class="card reveal">
+<svg class="art" viewBox="0 0 400 300" role="img" aria-label="Illustrated cupcakes with swirled frosting"><rect width="400" height="300" fill="#f9e8ec"/><circle cx="200" cy="150" r="112" fill="#fff7f8"/><path d="M86 178 h96 l-14 74 h-68 Z" fill="#eec9d2"/><path d="M82 178 q12 -44 52 -38 q40 -6 52 38 q-52 16 -104 0Z" fill="#ffffff"/><circle cx="134" cy="130" r="12" fill="#c98f3d"/><path d="M218 178 h96 l-14 74 h-68 Z" fill="#f3e2c8"/><path d="M214 178 q12 -44 52 -38 q40 -6 52 38 q-52 16 -104 0Z" fill="#ffffff"/><circle cx="266" cy="130" r="12" fill="#b76e79"/><ellipse cx="200" cy="264" rx="132" ry="10" fill="#eec9d2"/></svg>
+<div class="in"><h3>Matching Cupcakes</h3><p>Cupcakes styled to echo the main cake, with bows and gold detail carried through.</p><span class="tag">Paired set</span></div>
+</article>
+<article class="card reveal">
+<svg class="art" viewBox="0 0 400 300" role="img" aria-label="Illustrated pink vintage piped cake"><rect width="400" height="300" fill="#fbeef0"/><circle cx="200" cy="150" r="112" fill="#fff5f6"/><rect x="104" y="150" width="192" height="100" rx="16" fill="#f4c3cf"/><rect x="132" y="92" width="136" height="66" rx="14" fill="#f8d3db"/><g fill="#ffffff"><circle cx="126" cy="168" r="10"/><circle cx="158" cy="176" r="10"/><circle cx="200" cy="180" r="10"/><circle cx="242" cy="176" r="10"/><circle cx="274" cy="168" r="10"/><circle cx="152" cy="110" r="8"/><circle cx="200" cy="116" r="8"/><circle cx="248" cy="110" r="8"/></g><circle cx="168" cy="82" r="14" fill="#a63d4e"/><circle cx="204" cy="72" r="16" fill="#b76e79"/><circle cx="238" cy="84" r="13" fill="#a63d4e"/><path d="M204 58 q8 -16 24 -18" stroke="#7d9b6a" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="200" cy="262" rx="118" ry="10" fill="#eec9d2"/></svg>
+<div class="in"><h3>Vintage Pink</h3><p>Old-school piped borders in soft pink, finished with cherries and gentle swirls.</p><span class="tag">Vintage</span></div>
+</article>
+<article class="card reveal">
+<svg class="art" viewBox="0 0 400 300" role="img" aria-label="Illustrated chocolate drip cake with berries"><rect width="400" height="300" fill="#f3e6d8"/><circle cx="200" cy="150" r="112" fill="#fdf6ee"/><rect x="104" y="140" width="192" height="110" rx="16" fill="#f7ead9"/><path d="M104 156 v-16 h192 v16 q-14 34 -30 8 q-14 44 -32 10 q-16 30 -34 6 q-16 40 -34 8 q-16 26 -32 4 q-14 30 -30 2 Z" fill="#5a3428"/><g fill="#ffffff"><circle cx="146" cy="128" r="16"/><circle cx="200" cy="118" r="18"/><circle cx="254" cy="128" r="16"/></g><circle cx="146" cy="112" r="10" fill="#a63d4e"/><circle cx="200" cy="100" r="11" fill="#7c4a6e"/><circle cx="254" cy="112" r="10" fill="#a63d4e"/><ellipse cx="200" cy="262" rx="118" ry="10" fill="#e0c39c"/></svg>
+<div class="in"><h3>Chocolate Drip</h3><p>Rich chocolate drip over soft layers, with buttercream swirls and fresh berries.</p><span class="tag">Rich and warm</span></div>
+</article>
+</div>
+<h2 class="reveal">Style and flavour explorer</h2>
+<p class="note reveal">Tap a direction and a flavour note to preview the mood — a small taste of the interactive touches a finished site could carry.</p>
+<section class="panel reveal">
+<div class="panel-grid">
+<div>
+<span class="lab" id="styleLab">Style direction</span>
+<div class="chips" data-group="style" role="group" aria-labelledby="styleLab"><button type="button" class="chip on">Classic</button><button type="button" class="chip">Vintage</button><button type="button" class="chip">Modern</button><button type="button" class="chip">Playful</button></div>
+<span class="lab" id="flavourLab">Flavour note</span>
+<div class="chips" data-group="flavour" role="group" aria-labelledby="flavourLab"><button type="button" class="chip on">Vanilla bean</button><button type="button" class="chip">Chocolate</button><button type="button" class="chip">Strawberry</button><button type="button" class="chip">Lemon</button></div>
+</div>
+<div class="preview" id="preview">
+<svg viewBox="0 0 240 190" role="img" aria-label="Illustrated cake preview"><rect x="38" y="104" width="164" height="62" rx="13" fill="#ffffff"/><rect x="58" y="52" width="124" height="58" rx="12" fill="#fdf1f2"/><path d="M58 64 q16 20 31 0 q16 20 31 0 q16 20 31 0 q15 20 31 0 v-12 h-124 Z" fill="#ffffff"/><g id="previewAccent" fill="#2e2428"><path d="M120 82 l-24 -13 v26 Z"/><path d="M120 82 l24 -13 v26 Z"/><circle cx="120" cy="82" r="6"/><path d="M120 136 l-22 -12 v24 Z"/><path d="M120 136 l22 -12 v24 Z"/><circle cx="120" cy="136" r="5.5"/></g><g fill="#c98f3d"><circle cx="88" cy="44" r="10"/><circle cx="120" cy="36" r="13"/><circle cx="152" cy="44" r="10"/></g><ellipse cx="120" cy="176" rx="92" ry="8" fill="#e8cfae"/></svg>
+<h3 id="previewTitle">Classic · Vanilla bean</h3>
+<p id="previewText">Clean lines, ribbon bows and a calm, elegant finish. Paired with a warm vanilla crumb.</p>
+</div>
+</div>
+</section>
+<h2 class="reveal">How a design comes together</h2>
+<p class="note reveal">From first sketch to final swirl, each cake is composed around the celebration it belongs to.</p>
+<div class="steps">
+<div class="step reveal"><b>1</b><h3>Choose a direction</h3><p>Classic, vintage, modern or playful — the style sets the palette, piping and finishing touches.</p></div>
+<div class="step reveal"><b>2</b><h3>Refine colour and texture</h3><p>Soft buttercream, smooth fondant or rustic swirls, tuned to match the table and the day.</p></div>
+<div class="step reveal"><b>3</b><h3>Final details</h3><p>Bows, gold spheres, fresh fruit or matching cupcakes complete the scene.</p></div>
+</div>
+<h2 class="reveal">Good to know</h2>
+<div style="height:14px"></div>
+<details class="reveal"><summary>Can cupcakes match the main cake?</summary><p>Yes — matching cupcakes echo the colours and details of the centrepiece, so the whole table reads as one design.</p></details>
+<details class="reveal"><summary>Which styles are in the collection?</summary><p>Black-bow classics, vintage piped layers, chocolate drip and soft seasonal palettes, with new directions rotating through the year.</p></details>
+<details class="reveal"><summary>What flavours pair well together?</summary><p>Vanilla bean with strawberry, chocolate with a hint of citrus, or lemon with soft berry layers are favourite combinations.</p></details>
+<footer>Concept demo · Custom Cakes · Atlanta, Georgia<br>Design preview only.</footer>
+</div>
+<script>
+var state={style:'Classic',flavour:'Vanilla bean'};
+var moods={
+'Classic':{t:'Clean lines, ribbon bows and a calm, elegant finish.',a:'#2e2428',p1:'#fdf6ee',p2:'#f6dfe3'},
+'Vintage':{t:'Piped borders, soft pink layers and old-school charm.',a:'#b76e79',p1:'#fff5f6',p2:'#f4c3cf'},
+'Modern':{t:'Smooth surfaces, sculptural shapes and a quiet palette.',a:'#7c4a3a',p1:'#f4f1ea',p2:'#e3d8c8'},
+'Playful':{t:'Bright accents, cheerful swirls and a joyful finish.',a:'#d98a4b',p1:'#fff8ec',p2:'#fbe3c2'}
+};
+var notes={'Vanilla bean':'a warm vanilla crumb','Chocolate':'deep cocoa layers','Strawberry':'soft berry layers','Lemon':'a bright citrus crumb'};
+function render(){
+var m=moods[state.style];
+document.getElementById('previewTitle').textContent=state.style+' · '+state.flavour;
+document.getElementById('previewText').textContent=m.t+' Paired with '+notes[state.flavour]+'.';
+document.getElementById('previewAccent').setAttribute('fill',m.a);
+var pv=document.getElementById('preview');
+pv.style.setProperty('--pv1',m.p1);
+pv.style.setProperty('--pv2',m.p2);
+}
+document.querySelectorAll('[data-group]').forEach(function(g){
+g.addEventListener('click',function(e){
+var b=e.target.closest('.chip'); if(!b) return;
+g.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});
+b.classList.add('on');
+state[g.dataset.group]=b.textContent.trim();
+render();
+});
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+render();
+</script>
+</body>
+</html>

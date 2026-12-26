@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Accounting Studio · Houston, Texas — Concept Demo</title>
+<style>
+:root{
+  --paper:#f7efe3; --paper2:#efe0cb; --card:rgba(255,250,240,.74); --ink:#2b2320; --muted:#6f5f56;
+  --burg:#7a1f2b; --gold:#c08a2d; --soft:#f0d9d2; --line:rgba(122,31,43,.16);
+  --shadow:0 18px 44px rgba(85,20,30,.14); --glass:rgba(255,250,240,.64); --glass-line:rgba(255,255,255,.65);
+}
+@media (prefers-color-scheme:dark){
+  :root{ --paper:#1d1719; --paper2:#2a2023; --card:rgba(42,33,36,.68); --ink:#f4e9dc; --muted:#c9b3a6;
+    --burg:#d98a96; --gold:#e0aa4e; --soft:#3d262b; --line:rgba(217,138,150,.22);
+    --shadow:0 18px 44px rgba(0,0,0,.4); --glass:rgba(42,33,36,.64); --glass-line:rgba(255,255,255,.14); }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.55;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.08;margin:0;font-weight:600}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.field{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.field i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;will-change:transform}
+.field i:nth-child(1){width:46vw;height:46vw;left:-12vw;top:-14vw;background:radial-gradient(circle at 35% 35%,#e8b4a0,#7a1f2b);animation:drift1 16s ease-in-out infinite alternate}
+.field i:nth-child(2){width:38vw;height:38vw;right:-10vw;top:24vh;background:radial-gradient(circle at 35% 35%,#f2e2bd,#c08a2d);animation:drift2 20s ease-in-out infinite alternate}
+.field i:nth-child(3){width:34vw;height:34vw;left:20vw;bottom:-18vw;background:radial-gradient(circle at 35% 35%,#d9c6ee,#3d2b4f);opacity:.36;animation:drift3 24s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(6vw,4vh) scale(1.12)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.08)}to{transform:translate(-5vw,6vh) scale(.96)}}
+@keyframes drift3{from{transform:translate(0,0)}to{transform:translate(7vw,-5vh)}}
+@media (prefers-color-scheme:dark){.field i{opacity:.3}}
+main,footer{position:relative;z-index:1}
+.hero{padding:72px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero{padding-top:52px}}
+.concept{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--burg)}
+.hero h1{font-size:clamp(44px,7.2vw,74px);letter-spacing:-.015em;margin:18px 0 16px}
+.hero h1 em{font-style:italic;color:var(--burg)}
+.place{font-family:Georgia,"Times New Roman",serif;font-size:clamp(22px,3.4vw,30px);margin-bottom:14px}
+.sub{font-size:19px;color:var(--muted);max-width:52ch}
+.ledger{background:var(--card);border-radius:24px;box-shadow:var(--shadow),inset 0 0 0 1px var(--glass-line);
+  padding:24px;position:relative;
+  backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6)}
+.ledger::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1.5px;background:var(--soft)}
+.ledger-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-left:26px;flex-wrap:wrap}
+.ledger-head b{font-family:Georgia,"Times New Roman",serif;font-size:21px}
+.ledger-head span{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.rows{margin-top:16px;padding-left:26px;display:grid;gap:13px}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14.5px}
+.row .lab{font-weight:600}
+.row .val{font-weight:800;color:var(--burg)}
+.bar{grid-column:1/-1;height:9px;border-radius:99px;background:var(--paper2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--burg),var(--gold));
+  width:0;transition:width 1.2s cubic-bezier(.22,1,.36,1)}
+.ledger.in .bar i{width:var(--w)}
+.strip{background:#55141e;color:#f7e9d8;position:relative;z-index:1}
+@media (prefers-color-scheme:dark){.strip{background:#3d262b;color:#f4e9dc}}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;padding-top:18px;padding-bottom:18px;
+  font-weight:700;font-size:15px;text-align:center}
+.strip span{display:inline-flex;gap:9px;align-items:center}
+.strip i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block;flex:none}
+section{padding:64px 0}
+.sec-head{max-width:680px;margin-bottom:36px}
+.sec-head h2{font-size:clamp(32px,5vw,46px);margin:0 0 12px}
+.sec-head h2 em{font-style:italic;color:var(--burg)}
+.lede{color:var(--muted);font-size:18px;max-width:62ch}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px;
+  box-shadow:inset 0 0 0 1px var(--glass-line),inset 0 1px 0 rgba(255,255,255,.45);
+  backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+.card .icon{width:52px;height:52px;border-radius:16px;background:var(--soft);display:grid;place-items:center;color:var(--burg)}
+.card h3{font-size:25px}
+.card p{color:var(--muted);font-size:16px}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.card ul li{display:flex;gap:9px}
+.card ul li::before{content:"✓";color:var(--gold);font-weight:800}
+footer{box-shadow:inset 0 1px 0 var(--line);padding:38px 0 48px}
+.foot{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;align-items:center;color:var(--muted);font-size:14.5px}
+.foot b{color:var(--ink)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .field i{animation:none}
+  .bar i{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="concept">Concept demo — not a live website</p>
+        <h1>Accounting <em>Studio</em></h1>
+        <p class="place">Houston, Texas</p>
+        <p class="sub">Tax planning, accounting and bookkeeping, and business advisory, described in a calm and readable layout.</p>
+      </div>
+
+      <div class="ledger reveal">
+        <div class="ledger-head"><b>A year, in focus</b><span>At a glance</span></div>
+        <div class="rows">
+          <div class="row"><span class="lab">Tax planning through the year</span><span class="val">Early</span>
+            <span class="bar"><i style="--w:88%"></i></span></div>
+          <div class="row"><span class="lab">Records kept current</span><span class="val">Monthly</span>
+            <span class="bar"><i style="--w:76%"></i></span></div>
+          <div class="row"><span class="lab">Decisions made with numbers</span><span class="val">Clear</span>
+            <span class="bar"><i style="--w:93%"></i></span></div>
+          <div class="row"><span class="lab">Surprises at filing time</span><span class="val">Fewer</span>
+            <span class="bar"><i style="--w:22%"></i></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip"><div class="wrap">
+    <span><i></i>Houston, Texas</span>
+    <span><i></i>Tax planning</span>
+    <span><i></i>Concept demo</span>
+  </div></div>
+
+  <section><div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Three areas of <em>focus</em></h2>
+      <p class="lede">Plain descriptions of three services, presented without embellishment.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13 13l-4.5 2.5L11 11z"/></svg></div>
+        <h3>Tax Planning</h3>
+        <p>Planning ahead through the year, with tax-saving opportunities identified before deadlines arrive.</p>
+        <ul>
+          <li>Year-round planning, not only filing season</li>
+          <li>Strategies matched to income and goals</li>
+          <li>Clear next steps after each check-in</li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 3h13a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2-2-1.4z"/><path d="M9 8h6M9 12h6"/></svg></div>
+        <h3>Accounting and Bookkeeping</h3>
+        <p>Clean, current records that stay easy to read, month after month.</p>
+        <ul>
+          <li>Organised records, kept up to date</li>
+          <li>Reports that explain themselves</li>
+          <li>Less catch-up at year end</li>
+        </ul>
+      </article>
+
+      <article class="card reveal">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+        <h3>Business Advisory</h3>
+        <p>Guidance on the decisions behind the numbers, from growth to hiring.</p>
+        <ul>
+          <li>Decisions grounded in real figures</li>
+          <li>Planning sequenced through the year</li>
+          <li>Plain language throughout</li>
+        </ul>
+      </article>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap foot">
+  <span><b>Accounting Studio</b> · Houston, Texas</span>
+  <span>Concept demo — not a live website.</span>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var items = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    items.forEach(function(el){ el.classList.add("in"); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in");
+      io.unobserve(en.target);
+    });
+  }, {threshold: 0.18});
+  items.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
